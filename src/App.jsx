@@ -1501,7 +1501,7 @@ export default function App() {
   })();
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell ${effectiveSelectedTool === "Audio" && !isDocPage && !isBlogPage ? "audio-studio-mode" : ""}`}>
       {/* Ambient Studio Background Glowing Mesh Spheres */}
       <div className="ambient-background-glow">
         <div className="glow-sphere glow-sphere-primary"></div>
@@ -2600,7 +2600,13 @@ export default function App() {
                     }}
                     onClick={() => document.getElementById("mergeUploader").click()}
                   >
+                    {effectiveSelectedTool === "Audio" ? (
+                    <div className="audio-eq-icon" aria-hidden="true">
+                      <span /><span /><span /><span /><span />
+                    </div>
+                  ) : (
                     <div className="upload-icon-container" style={{ transform: "scale(1.1)", marginBottom: "16px" }}>+</div>
+                  )}
                     <h3 style={{ fontSize: "18px", marginBottom: "8px" }}>{t("mergeDragText")}</h3>
                     <p style={{ fontSize: "14px", marginBottom: "20px" }}>{t("mergeFormatsText")}</p>
                     <div className="upload-format-pills">
@@ -2701,7 +2707,13 @@ export default function App() {
                     hidden 
                     onChange={(e) => selectFile(e.target.files[0])} 
                   />
-                  <div className="upload-icon-container" style={{ transform: "scale(1.1)", marginBottom: "16px" }}>+</div>
+                  {effectiveSelectedTool === "Audio" ? (
+                    <div className="audio-eq-icon" aria-hidden="true">
+                      <span /><span /><span /><span /><span />
+                    </div>
+                  ) : (
+                    <div className="upload-icon-container" style={{ transform: "scale(1.1)", marginBottom: "16px" }}>+</div>
+                  )}
                   <h3 style={{ fontSize: "18px", marginBottom: "8px" }}>{t("dragText")}</h3>
                   <p style={{ fontSize: "14px", marginBottom: "20px" }}>
                     {effectiveSelectedTool === "Audio" ? t("audioFormatsText") : t("formatsText")}
@@ -2753,10 +2765,20 @@ export default function App() {
                 </div>
 
                 {/* Player Preview Container */}
-                <div className="preview-container" style={{ padding: "16px", background: "#000", display: "flex", justifyContent: "center", alignItems: "center", minHeight: "360px", borderBottomLeftRadius: "var(--radius-lg)", borderBottomRightRadius: "var(--radius-lg)" }}>
+                <div
+                  className={`preview-container ${isAudioFile(file) ? "audio-deck-container" : ""}`}
+                  style={isAudioFile(file) ? undefined : { padding: "16px", background: "#000", display: "flex", justifyContent: "center", alignItems: "center", minHeight: "360px", borderBottomLeftRadius: "var(--radius-lg)", borderBottomRightRadius: "var(--radius-lg)" }}
+                >
                   {isAudioFile(file) ? (
                     <div className="audio-preview-screen">
-                      <div className={`audio-disc-icon ${videoRef.current?.paused ? "paused" : ""}`}>💿</div>
+                      <div className="audio-deck-visual">
+                        <div className={`audio-disc-icon ${videoRef.current?.paused ? "paused" : ""}`}>💿</div>
+                        <div className="audio-deck-meta">
+                          <span className="audio-deck-ext-badge">{extensionFor(file).toUpperCase()}</span>
+                          <span className="audio-deck-arrow">→</span>
+                          <span className="audio-deck-target-badge">{audioTargetFormat.toUpperCase()}</span>
+                        </div>
+                      </div>
                       <audio 
                         key={previewUrl}
                         ref={videoRef}
@@ -2767,8 +2789,8 @@ export default function App() {
                         onError={() => setAudioPreviewError(true)}
                       />
                       {audioPreviewError && (
-                        <div style={{ marginTop: "12px", maxWidth: "460px", padding: "10px 14px", borderRadius: "var(--radius-md)", backgroundColor: "rgba(139, 92, 246, 0.14)", border: "1px solid rgba(139, 92, 246, 0.35)", color: "#e5e7eb", fontSize: "13px", lineHeight: 1.5, textAlign: "center" }}>
-                          <strong style={{ display: "block", marginBottom: "4px", color: "#fff" }}>{t("audioPreviewUnsupportedTitle")}</strong>
+                        <div className="audio-preview-fallback-note">
+                          <strong>{t("audioPreviewUnsupportedTitle")}</strong>
                           <span>{t("audioPreviewUnsupportedHint")}</span>
                         </div>
                       )}
@@ -3405,35 +3427,86 @@ export default function App() {
 
               {/* 8. AUDIO FORMAT CONVERT SETTINGS */}
               {effectiveSelectedTool === "Audio" && (
-                <div className="tool-settings-panel">
+                <div className="tool-settings-panel audio-settings-panel">
                   <div className="setting-group">
                     <label>{t("audioTargetLabel")}</label>
-                    <select
-                      className="studio-select"
-                      value={audioTargetFormat}
-                      onChange={(e) => setAudioTargetFormat(e.target.value)}
-                    >
-                      {AUDIO_TARGET_FORMATS.map((format) => (
-                        <option key={format} value={format}>{t(`audioTarget_${format}`)}</option>
+                    <div className="audio-format-grid" role="group" aria-label={t("audioTargetLabel")}>
+                      {[
+                        { id: "mp3", label: "MP3", tag: lang === "zh" ? "最通用" : "Universal" },
+                        { id: "m4a", label: "M4A", tag: lang === "zh" ? "手机友好" : "Mobile" },
+                        { id: "flac", label: "FLAC", tag: lang === "zh" ? "无损压缩" : "Lossless" },
+                        { id: "wav", label: "WAV", tag: lang === "zh" ? "剪辑 PCM" : "Raw PCM" },
+                        { id: "opus", label: "OPUS", tag: lang === "zh" ? "低码高效" : "Compact" },
+                        { id: "vorbis", label: "OGG", tag: lang === "zh" ? "经典网页" : "Vorbis" },
+                        { id: "aiff", label: "AIFF", tag: lang === "zh" ? "苹果 PCM" : "Apple PCM" }
+                      ].map((fmt) => (
+                        <button
+                          key={fmt.id}
+                          type="button"
+                          className={`audio-format-card ${audioTargetFormat === fmt.id ? "active" : ""}`}
+                          onClick={() => setAudioTargetFormat(fmt.id)}
+                        >
+                          <strong>{fmt.label}</strong>
+                          <span>{fmt.tag}</span>
+                        </button>
                       ))}
-                    </select>
+                    </div>
                   </div>
 
                   {["mp3", "m4a", "opus"].includes(audioTargetFormat) && (
                     <div className="setting-group">
                       <label>{t("audioKbps")}</label>
-                      <select
-                        className="studio-select"
-                        value={audioConvertKbps}
-                        onChange={(e) => setAudioConvertKbps(e.target.value)}
-                      >
-                        <option value="128k">{t("audioKbps128")}</option>
-                        <option value="192k">{t("audioKbps192")}</option>
-                        <option value="256k">{t("audioKbps256")}</option>
-                        <option value="320k">{t("audioKbps320")}</option>
-                      </select>
+                      <div className="audio-bitrate-chips" role="group" aria-label={t("audioKbps")}>
+                        {[
+                          { val: "128k", sub: lang === "zh" ? "语音/省体积" : "Voice" },
+                          { val: "192k", sub: lang === "zh" ? "均衡推荐" : "Balanced" },
+                          { val: "256k", sub: lang === "zh" ? "高清晰" : "High" },
+                          { val: "320k", sub: lang === "zh" ? "音乐最高" : "Max Music" }
+                        ].map((b) => (
+                          <button
+                            key={b.val}
+                            type="button"
+                            className={`audio-bitrate-chip ${audioConvertKbps === b.val ? "active" : ""}`}
+                            onClick={() => setAudioConvertKbps(b.val)}
+                          >
+                            <strong>{b.val}</strong>
+                            <span>{b.sub}</span>
+                          </button>
+                        ))}
+                      </div>
                     </div>
                   )}
+
+                  <div className="audio-select-row">
+                    <div className="setting-group">
+                      <label>{t("audioTargetLabel")}</label>
+                      <select
+                        className="studio-select"
+                        value={audioTargetFormat}
+                        onChange={(e) => setAudioTargetFormat(e.target.value)}
+                      >
+                        {AUDIO_TARGET_FORMATS.map((format) => (
+                          <option key={format} value={format}>{t(`audioTarget_${format}`)}</option>
+                        ))}
+                      </select>
+                    </div>
+
+                    {["mp3", "m4a", "opus"].includes(audioTargetFormat) && (
+                      <div className="setting-group">
+                        <label>{t("audioKbps")}</label>
+                        <select
+                          className="studio-select"
+                          value={audioConvertKbps}
+                          onChange={(e) => setAudioConvertKbps(e.target.value)}
+                        >
+                          <option value="128k">{t("audioKbps128")}</option>
+                          <option value="192k">{t("audioKbps192")}</option>
+                          <option value="256k">{t("audioKbps256")}</option>
+                          <option value="320k">{t("audioKbps320")}</option>
+                        </select>
+                      </div>
+                    )}
+                  </div>
 
                   <div className="setting-help-note">{t("audioConvertHelp")}</div>
                 </div>
@@ -3446,8 +3519,78 @@ export default function App() {
           </div>
         </div>
         <div className="control-right-col" style={{ display: "flex", flexDirection: "column", height: "100%" }}>
-          {/* Tailored Showcase Banner with Dynamic Image per Tool Page/Tab */}
-          {(() => {
+          {effectiveSelectedTool === "Audio" ? (
+            <div className="studio-card audio-guide-card">
+              <div className="card-title" style={{ marginBottom: "14px" }}>
+                {lang === "zh" ? "🎛️ 常见播放痛点速查" : "🎛️ Playback Compatibility Guide"}
+                <span>{lang === "zh" ? "本地无损解码" : "Local Decode"}</span>
+              </div>
+
+              <div className="audio-guide-list">
+                <div className="audio-guide-row">
+                  <div className="audio-guide-badges">
+                    <span>APE</span><span>WV</span><span>TTA</span>
+                  </div>
+                  <p>
+                    {lang === "zh"
+                      ? "网盘/发烧友无损包，手机车机不认 → 选 MP3 (320k) 或 FLAC"
+                      : "Audiophile lossless packs → export 320k MP3 for cars or FLAC to stay lossless"}
+                  </p>
+                </div>
+                <div className="audio-guide-row">
+                  <div className="audio-guide-badges">
+                    <span>WMA</span><span>CAF</span><span>AMR</span>
+                  </div>
+                  <p>
+                    {lang === "zh"
+                      ? "老录音笔 / 苹果 / 安卓通话录音 → 选 MP3 (128k–192k) 全平台播放"
+                      : "Legacy Windows, Apple CAF & phone call recordings → universal MP3 or WAV"}
+                  </p>
+                </div>
+                <div className="audio-guide-row">
+                  <div className="audio-guide-badges">
+                    <span>OPUS</span><span>OGG</span><span>WEBM</span>
+                  </div>
+                  <p>
+                    {lang === "zh"
+                      ? "网页/聊天软件导出音频，iOS 与剪辑软件常报错 → 转 MP3 / WAV"
+                      : "Web & chat voice downloads rejected by iOS or editors → clean MP3 / WAV"}
+                  </p>
+                </div>
+                <div className="audio-guide-row">
+                  <div className="audio-guide-badges">
+                    <span>AC3</span><span>DTS</span><span>5.1</span>
+                  </div>
+                  <p>
+                    {lang === "zh"
+                      ? "高清影视多声道音轨，普通设备无声 → 自动下混为立体声 MP3"
+                      : "Surround soundtracks silent on basic players → auto-downmixed stereo MP3"}
+                  </p>
+                </div>
+              </div>
+
+              <div className="audio-guide-footer">
+                <span className="audio-guide-footer-label">
+                  {lang === "zh" ? "快捷直达热门格式：" : "Quick format shortcuts:"}
+                </span>
+                <div className="audio-guide-pills">
+                  {AUDIO_CONVERSION_PAGES.slice(0, 6).map((page) => (
+                    <a
+                      key={page.path}
+                      href={buildLocalizedPath(page.path, lang)}
+                      className={normalizePath(currentPath) === page.path ? "active" : ""}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        navigateToPath(page.path);
+                      }}
+                    >
+                      {page.shortLabel[lang === "zh" ? "zh" : "en"]}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ) : (() => {
             const showcase = getToolShowcaseData(effectiveSelectedTool, lang);
             return (
               <div className="studio-card" style={{ padding: "16px", display: "flex", flexDirection: "column", flex: 1, height: "100%", overflow: "hidden" }}>
