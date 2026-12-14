@@ -1842,32 +1842,35 @@ export default function App() {
                       HappyConvert 是一个浏览器端音视频工具箱。您不需要注册账号，也不需要先上传到云端服务器；选择一个工具、导入本地文件、调整参数并点击开始处理即可。
                     </p>
                     <h2 style={{ fontSize: "18px", fontWeight: "700", marginTop: "28px", marginBottom: "12px", color: "var(--text-primary)", borderBottom: "1px solid var(--border-color)", paddingBottom: "8px" }}>1. 选择正确的工具</h2>
-                    <p style={{ marginBottom: "12px" }}>如果您只是想改变格式，请打开视频转换；如果要截掉片头片尾，请打开视频剪切；如果文件太大无法发送，请打开视频压缩。</p>
+                    <p style={{ marginBottom: "12px" }}>如果您只是想改变视频格式，请打开视频转换；如果要截掉片头片尾，请打开视频剪切；如果下载的音频在手机、车机或剪辑软件里播不了，请打开音频格式转换。</p>
                     <ul style={{ paddingLeft: "20px", marginBottom: "16px" }}>
-                      <li style={{ marginBottom: "8px" }}><strong>视频转换：</strong>MP4、WebM、MOV、MKV 等常见格式互转。</li>
-                      <li style={{ marginBottom: "8px" }}><strong>视频剪切：</strong>设置开始与结束时间，导出需要的片段。</li>
+                      <li style={{ marginBottom: "8px" }}><strong>视频转换：</strong>MP4、WebM、MOV、MKV 等常见视频格式互转。</li>
+                      <li style={{ marginBottom: "8px" }}><strong>视频剪切：</strong>设置开始与结束时间，支持流拷贝快速导出需要的片段。</li>
+                      <li style={{ marginBottom: "8px" }}><strong>视频合并：</strong>把多段同源或不同分辨率的视频按顺序拼接成一段。</li>
                       <li style={{ marginBottom: "8px" }}><strong>视频压缩：</strong>通过 CRF 与分辨率缩放减小文件体积。</li>
                       <li style={{ marginBottom: "8px" }}><strong>导出 GIF：</strong>把短视频片段转成适合聊天和文档演示的动图。</li>
-                      <li style={{ marginBottom: "8px" }}><strong>提取音频：</strong>从视频中导出 MP3 或 WAV 音轨。</li>
+                      <li style={{ marginBottom: "8px" }}><strong>提取音频：</strong>从视频中单独导出 MP3 或 WAV 音轨。</li>
                       <li style={{ marginBottom: "8px" }}><strong>画面裁切：</strong>调整为 9:16、16:9、1:1 或自定义比例。</li>
+                      <li style={{ marginBottom: "8px" }}><strong>音频格式转换：</strong>支持将 FLAC、M4A（AAC/ALAC）、APE、WMA、OPUS、OGG、AMR/3GA、WAV、AIFF、CAF、WV、TTA、AC3/DTS、WebM/MKA 等非加密音频本地转换为 MP3、M4A、WAV、FLAC、OGG 或 AIFF（可在顶部「音频转码」菜单直达对应格式页）。</li>
                     </ul>
 
                     <h2 style={{ fontSize: "18px", fontWeight: "700", marginTop: "28px", marginBottom: "12px", color: "var(--text-primary)", borderBottom: "1px solid var(--border-color)", paddingBottom: "8px" }}>2. 导入文件并等待引擎准备</h2>
                     <p style={{ marginBottom: "16px" }}>
-                      点击上传区域选择本地文件，也可以把文件拖入页面。第一次处理时，浏览器需要加载 FFmpeg WebAssembly 引擎；看到引擎准备完成后，再开始运行任务。较大的 4K 或长视频会占用更多内存，建议先用短片测试参数。
+                      点击上传区域选择本地文件，也可以把文件拖入页面。第一次处理时，浏览器需要加载 FFmpeg WebAssembly 引擎；看到引擎准备完成后，再开始运行任务。如果拖入的是 APE、WMA、AMR、CAF、WV、TTA、AC3 或 DTS 等浏览器本身不能试听的音频格式，预览区提示无法试听属于正常现象，直接点击开始处理即可正常解码转换。较大的 4K 或长视频会占用更多内存，建议先用短片测试参数。
                     </p>
 
                     <h2 style={{ fontSize: "18px", fontWeight: "700", marginTop: "28px", marginBottom: "12px", color: "var(--text-primary)", borderBottom: "1px solid var(--border-color)", paddingBottom: "8px" }}>3. 设置参数并下载结果</h2>
                     <p style={{ marginBottom: "16px" }}>
-                      在右侧参数面板选择格式、时间范围、压缩等级、GIF 帧率或裁切比例。点击开始处理后，进度会显示在终端区域。处理完成后，页面会提供下载按钮，您也可以把导出的结果重新载入工作区继续处理。
+                      在参数面板选择输出格式、音频码率、时间范围、压缩等级、GIF 帧率或裁切比例。点击开始处理后，进度会实时更新，勾选「终端日志输出」可查看 FFmpeg 详细日志。处理完成后，页面会提供试听/预览与下载按钮，您也可以把导出的结果重新载入工作区继续处理。
                     </p>
 
                     <h2 style={{ fontSize: "18px", fontWeight: "700", marginTop: "28px", marginBottom: "12px", color: "var(--text-primary)", borderBottom: "1px solid var(--border-color)", paddingBottom: "8px" }}>隐私与性能注意事项</h2>
                     <p style={{ marginBottom: "16px" }}>
-                      HappyConvert 的媒体处理在浏览器本地执行，文件不会被主动上传到服务器。实际可处理的文件大小取决于您的设备内存、浏览器 WebAssembly 限制和视频编码复杂度。处理重要素材前，请保留原始文件备份。
+                      HappyConvert 的媒体处理在浏览器本地执行，文件不会被主动上传到服务器。实际可处理的文件大小取决于您的设备内存、浏览器 WebAssembly 限制和编码复杂度。仅支持未加密的标准音视频文件，不支持破解受 DRM 版权加密保护的流媒体格式。处理重要素材前，请保留原始文件备份。
                     </p>
                     <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", marginTop: "24px" }}>
                       <button className="studio-btn studio-btn-primary" onClick={() => navigateToPath("/cut-video/")}>打开视频剪切</button>
+                      <button className="studio-btn" onClick={() => navigateToPath("/convert-audio/")}>打开音频格式转换</button>
                       <button className="studio-btn" onClick={() => navigateToPath("/convert-video/")}>打开视频转换</button>
                       <button className="studio-btn" onClick={() => navigateToPath("/compress-video/")}>打开视频压缩</button>
                     </div>
@@ -1878,32 +1881,35 @@ export default function App() {
                       HappyConvert is a browser-based media toolkit. You do not need an account, and your media does not need to be uploaded to a cloud processor. Pick a tool, load a local file, adjust the settings, and run the task.
                     </p>
                     <h2 style={{ fontSize: "18px", fontWeight: "700", marginTop: "28px", marginBottom: "12px", color: "var(--text-primary)", borderBottom: "1px solid var(--border-color)", paddingBottom: "8px" }}>1. Choose the right tool</h2>
-                    <p style={{ marginBottom: "12px" }}>Use Video Converter when you need a different format, Video Cutter when you want to remove the beginning or ending, and Video Compressor when the file is too large to share.</p>
+                    <p style={{ marginBottom: "12px" }}>Use Video Converter when you need a different video container, Video Cutter to trim the start or end, and Audio Converter when downloaded audio files will not play on your phone, car stereo, or editor.</p>
                     <ul style={{ paddingLeft: "20px", marginBottom: "16px" }}>
-                      <li style={{ marginBottom: "8px" }}><strong>Video Converter:</strong> Convert common formats such as MP4, WebM, MOV, and MKV.</li>
-                      <li style={{ marginBottom: "8px" }}><strong>Video Cutter:</strong> Set start and end timestamps, then export the selected clip.</li>
+                      <li style={{ marginBottom: "8px" }}><strong>Video Converter:</strong> Convert common video containers such as MP4, WebM, MOV, and MKV.</li>
+                      <li style={{ marginBottom: "8px" }}><strong>Video Cutter:</strong> Set start and end timestamps, then export with fast stream copy or re-encoding.</li>
+                      <li style={{ marginBottom: "8px" }}><strong>Merge Videos:</strong> Join multiple clips in order with stream copy or unified re-encoding.</li>
                       <li style={{ marginBottom: "8px" }}><strong>Video Compressor:</strong> Reduce file size with CRF and optional resolution scaling.</li>
                       <li style={{ marginBottom: "8px" }}><strong>Video to GIF:</strong> Turn a short video clip into a GIF for chat, docs, or social posts.</li>
                       <li style={{ marginBottom: "8px" }}><strong>Extract Audio:</strong> Export MP3 or WAV audio from a video file.</li>
                       <li style={{ marginBottom: "8px" }}><strong>Crop Video:</strong> Reframe video as 9:16, 16:9, 1:1, or a custom size.</li>
+                      <li style={{ marginBottom: "8px" }}><strong>Audio Converter:</strong> Convert unencrypted FLAC, M4A (AAC/ALAC), APE, WMA, OPUS, OGG, AMR/3GA, WAV, AIFF, CAF, WV, TTA, AC3/DTS, and WebM/MKA locally to MP3, M4A, WAV, FLAC, OGG, or AIFF (or open a dedicated page from the top Audio menu).</li>
                     </ul>
 
                     <h2 style={{ fontSize: "18px", fontWeight: "700", marginTop: "28px", marginBottom: "12px", color: "var(--text-primary)", borderBottom: "1px solid var(--border-color)", paddingBottom: "8px" }}>2. Load a file and wait for the engine</h2>
                     <p style={{ marginBottom: "16px" }}>
-                      Click the upload area to choose a local file, or drag a file into the page. The first task needs to load the FFmpeg WebAssembly engine. Once the engine is ready, start the task. Large 4K or long videos need more memory, so test settings with a short clip first when possible.
+                      Click the upload area to choose a local file, or drag a file into the page. The first task needs to load the FFmpeg WebAssembly engine. If you load an audio format that browsers cannot preview natively (such as APE, WMA, AMR, CAF, WV, TTA, AC3, or DTS), seeing a preview notice is expected — click Start Processing and FFmpeg will still decode it cleanly. Large 4K or long videos need more memory, so test settings with a short clip first when possible.
                     </p>
 
                     <h2 style={{ fontSize: "18px", fontWeight: "700", marginTop: "28px", marginBottom: "12px", color: "var(--text-primary)", borderBottom: "1px solid var(--border-color)", paddingBottom: "8px" }}>3. Set options and download the result</h2>
                     <p style={{ marginBottom: "16px" }}>
-                      Use the right-side settings panel to choose format, time range, compression level, GIF frame rate, or crop ratio. After you run the task, progress appears in the terminal area. When processing finishes, download the result or load it back into the workspace for another edit.
+                      Choose output format, bitrate, time range, compression level, GIF frame rate, or crop ratio in the settings panel. After you run the task, progress updates live and you can toggle Terminal Output for FFmpeg logs. When processing finishes, preview and download the result or load it back into the workspace.
                     </p>
 
                     <h2 style={{ fontSize: "18px", fontWeight: "700", marginTop: "28px", marginBottom: "12px", color: "var(--text-primary)", borderBottom: "1px solid var(--border-color)", paddingBottom: "8px" }}>Privacy and performance notes</h2>
                     <p style={{ marginBottom: "16px" }}>
-                      HappyConvert processes media locally in your browser. Files are not actively uploaded to a server for processing. The practical file size depends on your device memory, browser WebAssembly limits, and video codec complexity. Keep a backup of important source files before heavy edits.
+                      HappyConvert processes media locally in your browser. Files are not actively uploaded to a server for processing. The practical file size depends on your device memory, browser WebAssembly limits, and codec complexity. Only unencrypted standard audio and video files are supported; DRM-protected streaming files cannot be decrypted here. Keep a backup of important source files before heavy edits.
                     </p>
                     <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", marginTop: "24px" }}>
                       <button className="studio-btn studio-btn-primary" onClick={() => navigateToPath("/cut-video/")}>Open Video Cutter</button>
+                      <button className="studio-btn" onClick={() => navigateToPath("/convert-audio/")}>Open Audio Converter</button>
                       <button className="studio-btn" onClick={() => navigateToPath("/convert-video/")}>Open Video Converter</button>
                       <button className="studio-btn" onClick={() => navigateToPath("/compress-video/")}>Open Video Compressor</button>
                     </div>

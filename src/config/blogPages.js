@@ -4366,6 +4366,394 @@ export const BLOG_PAGES = [
         ]
       }
     ]
+  },
+  {
+    path: "/blog/why-downloaded-music-wont-play-car-or-phone/",
+    isArticle: true,
+    contentStandardVersion: 2,
+    title: {
+      en: "Why Downloaded Music Won't Play in Your Car or Phone: Uncommon Codecs vs. Platform DRM",
+      zh: "下载的音乐在车机或手机里播不了？分清不兼容编码与平台加密格式"
+    },
+    description: {
+      en: "When a downloaded track refuses to open in your car USB player, phone, or editor, there are two distinct causes: unencrypted uncommon formats (APE, WMA, OPUS, FLAC, AC3) vs. platform DRM encryption (MFLAC, MGG, NCM, KGM). Here is how to tell them apart and fix the convertible ones locally.",
+      zh: "下载下来的音乐在车载 U 盘、手机或剪辑软件里播不了，原因其实分两类：未加密的不兼容编码（APE、WMA、OPUS、FLAC、AC3 等）和平台专属 DRM 加密（MFLAC、MGG、NCM、KGM 等）。本文教你快速区分，并在浏览器本地转换可播放格式。"
+    },
+    category: { en: "Guide", zh: "原理指南" },
+    readTime: { en: "6 min read", zh: "6 分钟阅读" },
+    date: { en: "December 14, 2026", zh: "2026年12月14日" },
+    toolLink: "/convert-audio/",
+    toolName: { en: "Convert Audio Online", zh: "在线音频格式转换" },
+    relatedSlugs: [
+      "/blog/convert-ape-to-mp3-or-flac/",
+      "/blog/convert-wma-to-mp3-on-mac-and-iphone/",
+      "/blog/convert-opus-and-ogg-to-mp3/",
+      "/blog/wav-vs-flac-vs-mp3/"
+    ],
+    content: [
+      {
+        h2: {
+          en: "Two completely different reasons a music file refuses to play",
+          zh: "音乐文件打不开的两种完全不同的原因"
+        },
+        p: [
+          {
+            en: "Copy a folder of downloaded songs onto a car USB drive or send a track to a phone, and half the files silently disappear from the playlist or throw an unsupported-format error. Before reaching for a converter, check the file extension — it immediately tells you whether the problem is a missing codec or platform DRM.",
+            zh: "把下载好的歌拷进车载 U 盘或者发到手机里，结果一半歌曲在列表里直接消失或提示「不支持此格式」。在找转换工具之前，先看一眼文件后缀名——它能立刻告诉你这是「播放器缺解码器」，还是「平台加了 DRM 加密壳」。"
+          }
+        ],
+        list: [
+          {
+            en: "Unencrypted standard or niche codecs (.flac, .ape, .wma, .opus, .ogg, .m4a, .amr, .caf, .wv, .tta, .ac3, .dts, .webm, .mka): the audio data itself is open, your player simply lacks the decoder. Converting locally to MP3, M4A, WAV, or FLAC fixes playback reliably.",
+            zh: "未加密的标准或小众音频编码（.flac、.ape、.wma、.opus、.ogg、.m4a、.amr、.caf、.wv、.tta、.ac3、.dts、.webm、.mka）：音频数据本身没有加密，只是车机或手机缺少对应解码器。在本地转为 MP3、M4A、WAV 或 FLAC 即可正常播放。"
+          },
+          {
+            en: "Streaming-platform DRM containers (.mflac, .mgg, .qmc0, .qmc3, .qmcflac, .ncm, .kgm, .kwm, .m4p): these are encrypted wrappers tied to a specific music app or subscription account. Standard FFmpeg converters cannot and do not decrypt DRM-protected files.",
+            zh: "流媒体平台专属加密封装（.mflac、.mgg、.qmc0、.qmc3、.qmcflac、.ncm、.kgm、.kwm、.m4p 等）：这类文件在音频外层套了绑定客户端或账号的 DRM 加密壳，标准 FFmpeg 转换工具无法也不会解密此类受版权保护的文件。"
+          },
+          {
+            en: "Container mismatch (for example, a WebM or MKV file saved by a browser downloader): the audio inside is usually Opus or AAC, which FFmpeg can strip from the video container and re-encode to MP3.",
+            zh: "容器封装不匹配（例如浏览器插件下载下来的 .webm 或 .mka 文件）：内部通常是 Opus 或 AAC 音轨，车机认不出容器壳，用 FFmpeg 重新导出为标准 MP3 就能解决。"
+          }
+        ]
+      },
+      {
+        h2: {
+          en: "Which output format should you pick for each device?",
+          zh: "不同设备应该转换成哪种输出格式？"
+        },
+        p: [
+          {
+            en: "Choosing the right target format avoids re-encoding twice and keeps file sizes practical for your browser memory and storage.",
+            zh: "一次选对目标格式，可以避免反复重编码，也能在设备存储和听感之间取得平衡。"
+          }
+        ],
+        list: [
+          {
+            en: "Car USB drives and older MP3 players: MP3 at 320 kbps (for music) or 192 kbps (for smaller USB folders). MP3 remains the safest choice across factory head units.",
+            zh: "车载 U 盘与老式 MP3 播放器：选 MP3，听歌推荐 320 kbps，想多装歌选 192 kbps。MP3 依然是原厂车机兼容性最稳的格式。"
+          },
+          {
+            en: "Modern Hi-Fi players and local music archives: FLAC when converting from lossless sources like APE, WAV, WavPack (.wv), or TTA so you keep the exact decoded PCM samples without paying WAV's file size.",
+            zh: "现代无损播放器与本地收藏：如果源文件本身是 APE、WAV、WV 或 TTA 等无损格式，直接转 FLAC 可以保留现有采样数据，且兼容性远高于小众无损格式。"
+          },
+          {
+            en: "Video editing software (Premiere, DaVinci Resolve, CapCut): WAV (uncompressed 16-bit PCM) avoids timeline decoding lag and sync drift.",
+            zh: "剪辑软件（剪映、Premiere、达芬奇）：输出 WAV（未压缩 PCM），导入时间线不会出现解码卡顿或音画漂移。"
+          }
+        ],
+        callout: {
+          en: "Local processing note: HappyConvert decodes all supported formats inside your browser using FFmpeg WebAssembly. Your audio files are not actively uploaded to a server; practical file size depends on your device RAM.",
+          zh: "本地处理说明：HappyConvert 通过浏览器内的 FFmpeg WebAssembly 本地解码并转换上述非加密格式，文件不会被主动上传到服务器；实际可处理大小取决于本机与浏览器内存。"
+        }
+      },
+      {
+        h2: {
+          en: "Frequently Asked Questions",
+          zh: "常见问题"
+        },
+        faqs: [
+          {
+            q: {
+              en: "Why does the browser show a preview warning when I load an APE, WMA, or AC3 file?",
+              zh: "为什么拖入 APE、WMA 或 AC3 文件后浏览器提示无法直接试听？"
+            },
+            a: {
+              en: "Chrome, Safari, and Edge do not include native HTML5 decoders for APE, WMA, AMR, CAF, WV, TTA, AC3, or DTS. That warning only applies to the browser's built-in preview bar — clicking Start Processing hands the file to FFmpeg WebAssembly, which decodes it directly.",
+              zh: "Chrome、Safari 和 Edge 原生 HTML5 播放器不包含 APE、WMA、AMR、CAF、WV、TTA、AC3 或 DTS 解码器。试听提示仅针对预览条，直接点击「立即开始处理」即可由内置 FFmpeg WebAssembly 正常解码转码。"
+            }
+          },
+          {
+            q: {
+              en: "Can HappyConvert convert QQ Music (.mflac/.mgg) or NetEase (.ncm) files?",
+              zh: "HappyConvert 能转换 QQ 音乐（.mflac/.mgg）或网易云（.ncm）文件吗？"
+            },
+            a: {
+              en: "No. Those are DRM-encrypted platform containers rather than standard audio codecs. HappyConvert only converts unencrypted standard audio and video formats.",
+              zh: "不能。这些属于音乐平台的 DRM 加密封装格式，而非标准音频编码。HappyConvert 仅支持未加密的标准音视频格式转换。"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    path: "/blog/convert-ape-to-mp3-or-flac/",
+    isArticle: true,
+    contentStandardVersion: 2,
+    title: {
+      en: "How to Convert APE (Monkey's Audio) to MP3 or FLAC in Your Browser",
+      zh: "APE 无损音频在手机和车机上播不了？本地转 MP3 或 FLAC 指南"
+    },
+    description: {
+      en: "Monkey's Audio (.ape) packs are common in Hi-Fi downloads, yet almost no phone, car stereo, or browser plays them natively. Learn when to convert APE to 320k MP3 vs. FLAC locally with FFmpeg WebAssembly.",
+      zh: "网盘和无损合集里经常能遇到 Monkey's Audio (.ape) 音频，但几乎所有手机自带播放器、苹果设备和车机都不认。本文教你如何在浏览器本地把 APE 转为 320k MP3 或兼容度更高的 FLAC。"
+    },
+    category: { en: "Tutorial", zh: "实操教程" },
+    readTime: { en: "5 min read", zh: "5 分钟阅读" },
+    date: { en: "December 14, 2026", zh: "2026年12月14日" },
+    toolLink: "/ape-to-mp3/",
+    toolName: { en: "APE to MP3 / FLAC Converter", zh: "APE 转 MP3 / FLAC 转换器" },
+    relatedSlugs: [
+      "/blog/why-downloaded-music-wont-play-car-or-phone/",
+      "/blog/wav-vs-flac-vs-mp3/",
+      "/blog/converted-audio-file-size/",
+      "/blog/convert-wma-to-mp3-on-mac-and-iphone/"
+    ],
+    content: [
+      {
+        h2: {
+          en: "Why APE files are so hard to play today",
+          zh: "为什么现在 APE 文件这么难播放？"
+        },
+        p: [
+          {
+            en: "Monkey's Audio (.ape) was popular in older PC audiophile communities because its compression ratio is slightly tighter than FLAC. The trade-off is heavy CPU decoding and a restrictive license history, which meant phone makers, car head units, Apple iOS, and web browsers skipped native APE support in favor of FLAC and ALAC.",
+            zh: "Monkey's Audio（.ape）早年在 PC 发烧友圈里很流行，因为它的压缩率比 FLAC 略高一点。但代价是解码开销大、历史授权较封闭，导致手机厂商、原厂车机、苹果生态和主流浏览器都选择原生支持 FLAC，而几乎全面放弃了 APE。"
+          }
+        ]
+      },
+      {
+        h2: {
+          en: "Step-by-step: convert APE locally without installing desktop software",
+          zh: "操作步骤：无需安装客户端，在浏览器本地转换 APE"
+        },
+        list: [
+          {
+            en: "Open the APE to MP3 / FLAC page in HappyConvert and drop your .ape file into the upload bar.",
+            zh: "打开 HappyConvert 的「APE 转 MP3 / FLAC」页面，点击上传或直接拖入本地 .ape 文件。"
+          },
+          {
+            en: "Ignore the browser's native preview warning — no browser plays .ape in an HTML5 audio tag, and FFmpeg WebAssembly decodes it directly.",
+            zh: "如果页面提示浏览器无法原生试听，属于正常现象，直接进行下一步即可，内置 FFmpeg WebAssembly 会直接解码。"
+          },
+          {
+            en: "Pick MP3 (320 kbps) if the track is going onto a car USB stick or phone, or switch the output card to FLAC if you want a lossless copy that modern players actually support.",
+            zh: "如果准备拷进车载 U 盘或手机通用播放，选择 MP3（320 kbps）；如果想保留无损采样数据供现代音乐播放器收藏，把输出卡片切换为 FLAC。"
+          },
+          {
+            en: "Click Start Processing, wait for local WebAssembly decoding to finish, then preview and download your converted file.",
+            zh: "点击「立即开始处理」，等待本地 WebAssembly 转码完成后即可直接试听并下载成品。"
+          }
+        ],
+        callout: {
+          en: "Memory tip: A single full-album .ape image can be 300–600 MB. Because browser WebAssembly holds the input and decoded audio in device RAM, single tracks convert smoothly on most machines, while very large whole-album files work best on a desktop browser with ample memory.",
+          zh: "内存提示：整张专辑打包的单个 .ape 文件可能达到 300–600 MB。由于浏览器 WebAssembly 需要在本机内存中暂存源文件和输出，单曲转换非常轻快，超大整轨文件建议在内存充裕的桌面端浏览器处理。"
+        }
+      },
+      {
+        h2: {
+          en: "APE conversion FAQ",
+          zh: "APE 转换常见问题"
+        },
+        faqs: [
+          {
+            q: {
+              en: "Does converting APE to FLAC lose any audio detail?",
+              zh: "把 APE 转成 FLAC 会损失音质吗？"
+            },
+            a: {
+              en: "No. Both APE and FLAC are lossless codecs. Decoding APE to PCM and re-encoding to FLAC preserves the exact audio samples present in the source file.",
+              zh: "不会。APE 和 FLAC 都是无损编码，将 APE 解码为 PCM 再封装为 FLAC 会完整保留源文件现有的音频采样数据。"
+            }
+          },
+          {
+            q: {
+              en: "Why is my APE file rejected by Premiere or CapCut?",
+              zh: "为什么剪映或 Premiere 导不进 .ape 文件？"
+            },
+            a: {
+              en: "Most NLE video editors do not bundle a Monkey's Audio decoder. Converting the APE track to WAV (uncompressed PCM) or 320 kbps MP3 lets you drop it straight onto your timeline.",
+              zh: "主流视频剪辑软件默认不内置 Monkey's Audio 解码器。将 APE 转为 WAV（未压缩 PCM）或 320 kbps MP3 即可顺利导入时间线。"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    path: "/blog/convert-wma-to-mp3-on-mac-and-iphone/",
+    isArticle: true,
+    contentStandardVersion: 2,
+    title: {
+      en: "How to Convert Legacy WMA Files to MP3 on Mac, iPhone, and Android",
+      zh: "老式 WMA 音乐和录音笔文件在 Mac/iPhone 上打不开？免费在线转 MP3"
+    },
+    description: {
+      en: "Older Windows music libraries and digital voice recorders often save audio as .wma, which macOS, iOS, and modern car stereos refuse to open. Convert WMAv1, WMAv2, and WMA Pro to MP3 locally in your browser.",
+      zh: "早年 Windows 音乐库和数码录音笔导出的 .wma 文件在 Mac、iPhone、安卓手机和新款车机上普遍打不开。本文教你用浏览器本地 FFmpeg 引擎把 WMAv1/WMAv2/WMA Pro 转为 MP3。"
+    },
+    category: { en: "Tutorial", zh: "实操教程" },
+    readTime: { en: "5 min read", zh: "5 分钟阅读" },
+    date: { en: "December 14, 2026", zh: "2026年12月14日" },
+    toolLink: "/wma-to-mp3/",
+    toolName: { en: "WMA to MP3 Converter", zh: "WMA 转 MP3 转换器" },
+    relatedSlugs: [
+      "/blog/why-downloaded-music-wont-play-car-or-phone/",
+      "/blog/convert-opus-and-ogg-to-mp3/",
+      "/blog/convert-m4a-to-mp3-online/",
+      "/blog/converted-audio-file-size/"
+    ],
+    content: [
+      {
+        h2: {
+          en: "Why WMA files stopped working on modern devices",
+          zh: "为什么老式 WMA 文件在新设备上打不开了？"
+        },
+        p: [
+          {
+            en: "Windows Media Audio (.wma) was the default format of Windows Media Player CD rips and many dedicated voice recorders throughout the 2000s. Today, Apple macOS, iPhone, iPad, Chrome, Safari, and many Android players no longer ship native WMA playback support.",
+            zh: "Windows Media Audio（.wma）曾是早期 Windows Media Player 抓轨 CD 和大量数码录音笔的默认格式。如今 macOS、iPhone、iPad、主流浏览器以及不少新安卓手机和车机都已不再原生内置 WMA 播放支持。"
+          }
+        ]
+      },
+      {
+        h2: {
+          en: "How to convert WMA to MP3 privately in your browser",
+          zh: "如何在浏览器本地安全地把 WMA 转为 MP3"
+        },
+        list: [
+          {
+            en: "Open the WMA to MP3 Converter in HappyConvert and select your .wma file.",
+            zh: "打开 HappyConvert 的「WMA 转 MP3」页面，点击选择或拖入 .wma 文件。"
+          },
+          {
+            en: "For voice recorder lectures or interviews, pick 128 kbps MP3 to keep files compact. For old music CD rips, choose 192 kbps or 320 kbps MP3.",
+            zh: "如果是录音笔录制的会议或采访人声，选 128 kbps MP3 即可兼顾清晰与小体积；如果是老歌收藏，建议选 192 kbps 或 320 kbps。"
+          },
+          {
+            en: "Click Start Processing. Our FFmpeg WebAssembly engine decodes WMAv1, WMAv2, and WMA 9 Pro locally without uploading private recordings to a cloud server.",
+            zh: "点击「立即开始处理」。内置 FFmpeg WebAssembly 会在浏览器本地解码 WMAv1、WMAv2 和 WMA Pro，私人录音不会被主动上传到云端。"
+          }
+        ],
+        callout: {
+          en: "Heads-up on DRM WMA: A small number of music files bought from discontinued 2000s Windows music stores carried Microsoft PlaysForSure DRM. Unencrypted WMA files convert cleanly, while DRM-locked WMA files cannot be decoded by FFmpeg.",
+          zh: "关于加密 WMA 的说明：极少数早年海外微软商店购买的老歌曲带有 PlaysForSure DRM 加密锁，FFmpeg 无法解码带 DRM 锁的 WMA；普通录音笔与常规 CD 抓轨的未加密 WMA 均可正常转换。"
+        }
+      },
+      {
+        h2: {
+          en: "WMA conversion FAQ",
+          zh: "WMA 转换常见问题"
+        },
+        faqs: [
+          {
+            q: {
+              en: "Can I convert WMA voice recordings to WAV for transcription or editing?",
+              zh: "可以把录音笔的 WMA 转成 WAV 用于剪辑或语音转文字吗？"
+            },
+            a: {
+              en: "Yes. Simply click the WAV output card instead of MP3 before starting the conversion.",
+              zh: "可以。在开始处理前把输出格式卡片从 MP3 切换为 WAV 即可。"
+            }
+          },
+          {
+            q: {
+              en: "Does HappyConvert work on Mac Safari and Chrome without installing plugins?",
+              zh: "在 Mac 的 Safari 或 Chrome 上无需装插件就能直接转 WMA 吗？"
+            },
+            a: {
+              en: "Yes. Decoding runs inside WebAssembly directly in your browser tab, so no macOS codec packs or desktop apps are required.",
+              zh: "是的。解码直接运行在浏览器的 WebAssembly 沙盒中，无需在 Mac 上安装额外解码包或桌面软件。"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    path: "/blog/convert-opus-and-ogg-to-mp3/",
+    isArticle: true,
+    contentStandardVersion: 2,
+    title: {
+      en: "Why Downloaded OPUS and OGG Audio Won't Play — And How to Convert to MP3",
+      zh: "下载的 OPUS 和 OGG 音频播不了？一文搞懂原因与本地转 MP3 方法"
+    },
+    description: {
+      en: "WhatsApp, Telegram, Discord, YouTube, and web downloaders often save audio as .opus, .ogg, or .webm/.mka. Learn why iPhones, car stereos, and editors reject them and how to convert locally to MP3.",
+      zh: "WhatsApp、Telegram、Discord 和网页下载工具经常保存出 .opus、.ogg 或 .webm/.mka 格式，结果手机、车机和剪辑软件打不开。本文教你如何选择合适码率在本地转为通用 MP3。"
+    },
+    category: { en: "Tutorial", zh: "实操教程" },
+    readTime: { en: "5 min read", zh: "5 分钟阅读" },
+    date: { en: "December 14, 2026", zh: "2026年12月14日" },
+    toolLink: "/opus-to-mp3/",
+    toolName: { en: "OPUS to MP3 Converter", zh: "OPUS 转 MP3 转换器" },
+    relatedSlugs: [
+      "/blog/why-downloaded-music-wont-play-car-or-phone/",
+      "/blog/convert-m4a-to-mp3-online/",
+      "/blog/converted-audio-file-size/",
+      "/blog/convert-ape-to-mp3-or-flac/"
+    ],
+    content: [
+      {
+        h2: {
+          en: "Where do .opus, .ogg, and .webm audio files come from?",
+          zh: ".opus、.ogg 和 .webm 音频都是从哪来的？"
+        },
+        p: [
+          {
+            en: "Opus is one of the most efficient modern audio codecs on the web: it sounds clear at bitrates as low as 32–96 kbps. Because of that, messaging apps (WhatsApp, Telegram), voice platforms (Discord), and video sites (YouTube) rely heavily on Opus inside .opus, .ogg, or .webm/.mka containers.",
+            zh: "Opus 是目前网页端压缩效率极高的现代音频编码，在 32–96 kbps 的极低码率下就能保持清晰听感。因此 WhatsApp、Telegram 语音、Discord 录音以及 YouTube 等网页音轨都大量采用 Opus，并封装在 .opus、.ogg 或 .webm/.mka 文件里。"
+          },
+          {
+            en: "The catch is legacy compatibility: Apple iOS Files, QuickTime, older Windows Media Player, factory car USB stereos, and several video editors either fail to recognize .opus/.ogg or refuse to import them.",
+            zh: "但它的短板在于传统设备兼容性：苹果 iOS 原生文件/QuickTime、老版 Windows 播放器、原厂车载 U 盘和不少剪辑软件要么根本识别不到 .opus/.ogg，要么导入时直接报错。"
+          }
+        ]
+      },
+      {
+        h2: {
+          en: "Recommended bitrate settings when converting OPUS/OGG to MP3",
+          zh: "OPUS / OGG 转 MP3 时的码率选择建议"
+        },
+        list: [
+          {
+            en: "Chat voice notes (WhatsApp / Telegram / Discord): choose 128 kbps MP3. Speech recordings are typically encoded at 24–64 kbps Opus, so 320 kbps only bloats file size without adding detail.",
+            zh: "聊天软件语音（WhatsApp / Telegram / Discord）：选 128 kbps MP3 即可。语音源文件通常只有 24–64 kbps，硬选 320 kbps 只会白白放大体积，并不会增加清晰度。"
+          },
+          {
+            en: "Web music downloads (.opus / .ogg / .webm / .mka): choose 192 kbps or 256 kbps MP3 to keep listening quality close to the source while gaining universal car and phone playback.",
+            zh: "网页下载的音乐（.opus / .ogg / .webm / .mka）：建议选 192 kbps 或 256 kbps MP3，既能很好地保持原有听感，又能放进车机和手机直接播放。"
+          },
+          {
+            en: "Sound effects or voiceovers headed into a video editor: switch the target card to WAV (PCM) so you avoid adding a second round of lossy compression before final export.",
+            zh: "准备导入剪辑软件的音效或配音：把输出切换为 WAV（未压缩 PCM），避免在成片导出前再多经历一次有损压缩。"
+          }
+        ],
+        callout: {
+          en: "WebM videos work too: if your downloaded track is actually a .webm or .mka file with a video stream attached, HappyConvert's Audio Converter automatically drops the video track (-vn) in browser WebAssembly and outputs pure audio.",
+          zh: "带画面的 WebM 也能直接转：如果您下载的是 .webm 或 .mka 文件，即使里面带有视频轨，HappyConvert 的音频转换器也会在浏览器本地自动剥离画面（-vn），直接导出纯净音频。"
+        }
+      },
+      {
+        h2: {
+          en: "OPUS & OGG conversion FAQ",
+          zh: "OPUS 与 OGG 转换常见问题"
+        },
+        faqs: [
+          {
+            q: {
+              en: "Can I convert WhatsApp voice notes (.opus) to MP3 privately?",
+              zh: "把私人 WhatsApp / Telegram 语音（.opus）转成 MP3 安全吗？"
+            },
+            a: {
+              en: "Yes. Conversion runs locally in your browser's WebAssembly sandbox via FFmpeg, so private voice messages are not actively uploaded to a remote server.",
+              zh: "安全。转码在您的浏览器本地 WebAssembly 沙盒中由 FFmpeg 完成，私人语音消息不会被主动上传到远程服务器。"
+            }
+          },
+          {
+            q: {
+              en: "Will converting a 96 kbps OPUS track to 320 kbps MP3 improve audio quality?",
+              zh: "把 96 kbps 的 OPUS 转成 320 kbps MP3，音质会变好吗？"
+            },
+            a: {
+              en: "No. Re-encoding a lossy file at a higher bitrate cannot recreate detail that was already discarded. 192 kbps MP3 is usually plenty for web OPUS music, and WAV avoids adding another lossy generation.",
+              zh: "不会。把已经是有损的音频用更高码率重编码无法凭空还原已丢失的细节。网页 OPUS 音乐选 192 kbps MP3 通常已足够，想避免二次有损则选 WAV。"
+            }
+          }
+        ]
+      }
+    ]
   }
 ];
 
