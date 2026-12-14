@@ -3429,12 +3429,14 @@ body.light-theme .tool-page-internal-links a {
 /* ==========================================
    Header Dropdown Menu Styling (Tools Menu)
    ========================================== */
-.nav-dropdown-wrapper {
+.nav-dropdown-wrapper,
+.audio-dropdown-wrapper {
   position: relative;
   display: inline-block;
 }
 
-.nav-dropdown-trigger {
+.nav-dropdown-trigger,
+.audio-dropdown-trigger {
   background: none;
   border: none;
   color: var(--text-secondary);
@@ -3451,22 +3453,27 @@ body.light-theme .tool-page-internal-links a {
 }
 
 .nav-dropdown-trigger:hover,
-.nav-dropdown-wrapper.active .nav-dropdown-trigger {
+.nav-dropdown-wrapper.active .nav-dropdown-trigger,
+.audio-dropdown-trigger:hover,
+.audio-dropdown-wrapper.active .audio-dropdown-trigger {
   color: var(--text-primary);
   background-color: var(--bg-surface-elevated);
 }
 
-.nav-dropdown-trigger .arrow {
+.nav-dropdown-trigger .arrow,
+.audio-dropdown-trigger .arrow {
   font-size: 10px;
   transition: transform 0.2s ease;
 }
 
-.nav-dropdown-wrapper.active .nav-dropdown-trigger .arrow {
+.nav-dropdown-wrapper.active .nav-dropdown-trigger .arrow,
+.audio-dropdown-wrapper.active .audio-dropdown-trigger .arrow {
   transform: rotate(180deg);
 }
 
 /* Slide Down / Fade In Dropdown Menu */
-.nav-dropdown-menu {
+.nav-dropdown-menu,
+.audio-dropdown-menu {
   position: absolute;
   top: calc(100% + 4px);
   left: 0;
@@ -3489,15 +3496,50 @@ body.light-theme .tool-page-internal-links a {
   transform: translateY(10px);
   transition: opacity 0.2s ease, transform 0.2s ease, display 0.2s allow-discrete;
 }
-.nav-dropdown-menu.active {
+.audio-dropdown-menu {
+  width: 348px;
+  gap: 8px;
+}
+.nav-dropdown-menu.active,
+.audio-dropdown-menu.active {
   display: flex;
   opacity: 1;
   transform: translateY(0);
 }
 
-body.light-theme .nav-dropdown-menu {
-  background-color: rgba(255, 255, 255, 0.85);
+body.light-theme .nav-dropdown-menu,
+body.light-theme .audio-dropdown-menu {
+  background-color: rgba(255, 255, 255, 0.92);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.audio-dropdown-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.audio-dropdown-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+
+.audio-dropdown-pill:hover {
+  background-color: var(--bg-surface-elevated);
+  color: var(--text-primary);
+}
+
+.audio-dropdown-pill.active {
+  background-color: rgba(139, 92, 246, 0.14);
+  color: var(--accent-purple);
 }
 
 /* Category groups — eight tools stacked flat read as a wall of text */

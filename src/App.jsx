@@ -319,6 +319,7 @@ export default function App() {
   const [globalDragging, setGlobalDragging] = useState(false);
   const dragCounter = useRef(0);
   const [isNavDropdownOpen, setIsNavDropdownOpen] = useState(false);
+  const [isAudioDropdownOpen, setIsAudioDropdownOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -563,10 +564,13 @@ export default function App() {
       if (isNavDropdownOpen && !e.target.closest(".nav-dropdown-wrapper")) {
         setIsNavDropdownOpen(false);
       }
+      if (isAudioDropdownOpen && !e.target.closest(".audio-dropdown-wrapper")) {
+        setIsAudioDropdownOpen(false);
+      }
     };
     window.addEventListener("click", clickOutside);
     return () => window.removeEventListener("click", clickOutside);
-  }, [isLangDropdownOpen, isNavDropdownOpen]);
+  }, [isLangDropdownOpen, isNavDropdownOpen, isAudioDropdownOpen]);
 
   // Log helper
   function addLog(text, type = "info") {
@@ -1537,6 +1541,7 @@ export default function App() {
               className="nav-dropdown-trigger"
               onClick={(e) => {
                 e.stopPropagation();
+                setIsAudioDropdownOpen(false);
                 setIsNavDropdownOpen(!isNavDropdownOpen);
               }}
             >
@@ -1584,6 +1589,60 @@ export default function App() {
               ))}
             </div>
           </div>
+
+          <div className={`audio-dropdown-wrapper ${isAudioDropdownOpen ? "active" : ""}`}>
+            <button
+              type="button"
+              className="audio-dropdown-trigger"
+              aria-expanded={isAudioDropdownOpen}
+              onClick={(e) => {
+                e.stopPropagation();
+                setIsNavDropdownOpen(false);
+                setIsAudioDropdownOpen(!isAudioDropdownOpen);
+              }}
+            >
+              🎧 {lang === "zh" ? "音频转码" : "Audio"} <span className="arrow">▾</span>
+            </button>
+            <div
+              className={`audio-dropdown-menu ${isAudioDropdownOpen ? "active" : ""}`}
+              aria-label={lang === "zh" ? "音频格式转换" : "Audio format converters"}
+            >
+              <a
+                href={buildLocalizedPath("/convert-audio/", lang)}
+                className={`nav-dropdown-item ${normalizePath(currentPath) === "/convert-audio/" ? "active" : ""}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateToPath("/convert-audio/");
+                  setIsAudioDropdownOpen(false);
+                }}
+              >
+                <span className="item-icon">🎧</span>
+                <div className="item-details">
+                  <strong>{lang === "zh" ? "通用音频格式转换" : "All-in-One Audio Converter"}</strong>
+                  <small>{lang === "zh" ? "MP3 / M4A / WAV / FLAC / OGG / AIFF" : "MP3, M4A, WAV, FLAC, OGG & AIFF"}</small>
+                </div>
+              </a>
+              <p className="nav-dropdown-group-label">{lang === "zh" ? "热门格式直达" : "Popular Formats"}</p>
+              <div className="audio-dropdown-grid">
+                {AUDIO_CONVERSION_PAGES.map((page) => (
+                  <a
+                    key={page.path}
+                    href={buildLocalizedPath(page.path, lang)}
+                    className={`audio-dropdown-pill ${normalizePath(currentPath) === page.path ? "active" : ""}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateToPath(page.path);
+                      setIsAudioDropdownOpen(false);
+                    }}
+                  >
+                    <span>🎵</span>
+                    <span>{page.shortLabel[lang === "zh" ? "zh" : "en"]}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+
           <a className="header-nav-link" href="#" onClick={(e) => scrollToSection(".marketing-features-grid", e)}>
             {t("navFeatures")}
           </a>
@@ -1726,6 +1785,27 @@ export default function App() {
                 </div>
               </div>
             ))}
+
+            <div className="mobile-nav-section">
+              <p>{lang === "zh" ? "音频格式转换直达" : "Audio Converters"}</p>
+              <div className="mobile-tool-grid">
+                {AUDIO_CONVERSION_PAGES.map((page) => (
+                  <a
+                    key={page.path}
+                    href={buildLocalizedPath(page.path, lang)}
+                    className={`mobile-tool-link ${normalizePath(currentPath) === page.path ? "active" : ""}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateToPath(page.path);
+                      setIsMobileMenuOpen(false);
+                    }}
+                  >
+                    <span>🎵</span>
+                    <strong>{page.shortLabel[lang === "zh" ? "zh" : "en"]}</strong>
+                  </a>
+                ))}
+              </div>
+            </div>
 
             <div className="mobile-nav-section">
               <p>{lang === "zh" ? "内容" : "Content"}</p>
@@ -3862,6 +3942,24 @@ export default function App() {
                   </a>
                 );
               })}
+            </div>
+          </nav>
+
+          <nav className="footer-link-group" aria-label={lang === "zh" ? "音频格式转换链接" : "Audio converter links"}>
+            <span>{lang === "zh" ? "音频转码" : "Audio Converters"}</span>
+            <div className="footer-links">
+              {AUDIO_CONVERSION_PAGES.map((page) => (
+                <a
+                  key={page.path}
+                  href={buildLocalizedPath(page.path, lang)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateToPath(page.path);
+                  }}
+                >
+                  {page.shortLabel[lang === "zh" ? "zh" : "en"]}
+                </a>
+              ))}
             </div>
           </nav>
 
