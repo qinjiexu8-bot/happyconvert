@@ -8,12 +8,12 @@ export const DEFAULT_PAGE = {
   path: "/",
   toolId: "Convert",
   title: {
-    en: "HappyConvert - Free Online Video Editor, Converter & Compressor",
-    zh: "HappyConvert 快乐转码 - 免费在线视频剪辑、转码与压缩工作室"
+    en: "HappyConvert - Free Online Video & Audio Converter",
+    zh: "HappyConvert 快乐转码 - 免费在线音视频转换与剪辑工具"
   },
   description: {
-    en: "Free browser-based video editing suite. Cut, compress, convert, crop videos and extract audio locally with WebAssembly. No uploads, no watermarks, and no cloud queues; practical limits depend on your browser memory.",
-    zh: "免费浏览器端视频编辑套件。在本地使用 WebAssembly 剪切、压缩、转码、裁切视频并提取音频。无需上传、无水印、受本机内存限制。"
+    en: "Free browser-based video and audio studio. Convert, cut, compress, merge, crop, and transcode MP4, FLAC, APE, WMA & OPUS locally with no watermarks.",
+    zh: "免费浏览器端音视频工作室。本地转换、剪切、压缩、合并与裁切视频，支持 FLAC/M4A/APE/WMA/OPUS 转 MP3，无需上传、无水印。"
   },
   h1: {
     en: "Free Online <span class=\"highlight\">Video Editing Studio</span>",
