@@ -4149,22 +4149,63 @@ body.light-theme .audio-bitrate-chip.active strong {
   pointer-events: none;
 }
 
-/* Full-Width Balanced Layout for Audio Control Deck */
-.audio-studio-mode .control-deck {
-  grid-template-columns: 1fr;
-  gap: 16px;
-  align-items: start;
+/* Full-Width Unified Audio Workbench:
+   Fuse Audio Convert settings + Action/Export bar into one seamless card,
+   and place the 4-column Playback Compatibility Guide cleanly underneath. */
+.audio-studio-mode .studio-workspace.vertical-stack {
+  gap: 18px;
 }
 
-.audio-studio-mode .control-left-col,
-.audio-studio-mode .control-right-col {
+.audio-studio-mode .studio-workspace.vertical-stack > * {
+  order: 30;
+}
+
+.audio-studio-mode .tool-pro-tip-card {
+  order: 1;
+}
+
+.audio-studio-mode .stage-deck:not(.action-stage-deck) {
+  order: 2;
+}
+
+.audio-studio-mode .control-deck {
+  display: contents;
+}
+
+.audio-studio-mode .control-left-col {
+  order: 3;
+  width: 100%;
   height: auto !important;
-  gap: 16px;
+  gap: 0;
 }
 
 .audio-studio-mode .control-left-col .studio-card {
   height: auto !important;
   flex: none !important;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  border-bottom: none;
+  padding-bottom: 14px;
+}
+
+.audio-studio-mode .stage-deck.action-stage-deck {
+  order: 4;
+  width: 100%;
+  margin-top: -18px;
+}
+
+.audio-studio-mode .stage-deck.action-stage-deck .studio-card {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  border-top: 1px dashed var(--border-color);
+  padding-top: 16px;
+}
+
+.audio-studio-mode .control-right-col {
+  order: 5;
+  width: 100%;
+  height: auto !important;
+  gap: 16px;
 }
 
 /* Right-hand Acoustic Compatibility Guide Card (Horizontal 4-Col Strip in Audio Mode) */
