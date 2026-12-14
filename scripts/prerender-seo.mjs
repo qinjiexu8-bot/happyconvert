@@ -79,7 +79,22 @@ const changefreqFor = (config) => {
 };
 
 const createSchema = (config, page, lang, canonicalUrl, enUrl, zhUrl) => {
+  const isToolOrHome = !config.isArticle && !config.isBlogIndex && !DOC_PAGES.some((doc) => doc.path === config.path);
+  const effectiveTool = config.toolId || "Convert";
+
   const graph = [
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "HappyConvert",
+      alternateName: "HappyConvert 快乐转码",
+      url: siteUrl,
+      logo: `${siteUrl}/logo.svg`,
+      email: "support@happyconvert.app",
+      description: lang === "zh"
+        ? "免费浏览器端音视频编辑与格式转换工作室，基于 FFmpeg WebAssembly 在设备本地处理文件，无需上传与注册。"
+        : "Free browser-based video and audio studio powered by FFmpeg WebAssembly. Processes unencrypted media locally on the user's device with no uploads and no watermarks."
+    },
     {
       "@type": ["WebApplication", "SoftwareApplication"],
       name: page.title,
@@ -89,6 +104,7 @@ const createSchema = (config, page, lang, canonicalUrl, enUrl, zhUrl) => {
       applicationCategory: "MultimediaApplication",
       operatingSystem: "Web browser",
       browserRequirements: "Requires HTML5 and WebAssembly support",
+      publisher: { "@id": `${siteUrl}/#organization` },
       offers: {
         "@type": "Offer",
         price: "0",
@@ -96,6 +112,21 @@ const createSchema = (config, page, lang, canonicalUrl, enUrl, zhUrl) => {
       }
     }
   ];
+
+  if (isToolOrHome) {
+    const howTo = getToolHowToSteps(effectiveTool, config, lang);
+    graph.push({
+      "@type": "HowTo",
+      name: howTo.title,
+      description: page.description,
+      step: howTo.steps.map((s, idx) => ({
+        "@type": "HowToStep",
+        position: idx + 1,
+        name: s.heading,
+        text: s.body
+      }))
+    });
+  }
 
   if (page.faqs?.length) {
     graph.push({
@@ -441,11 +472,80 @@ ${sitemapUrls.map(({ config, lang }) => {
 `;
 
 fs.writeFileSync(path.join(distDir, "sitemap.xml"), sitemap);
-fs.writeFileSync(path.join(distDir, "robots.txt"), `User-agent: *
+fs.writeFileSync(path.join(distDir, "robots.txt"), `# HappyConvert robots.txt — welcomes standard search engines and AI search crawlers
+User-agent: *
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
 Allow: /
 
 Sitemap: ${siteUrl}/sitemap.xml
+# AI / LLM site summary: ${siteUrl}/llms.txt
 `);
+
+// Generate /llms.txt for AI search engines (ChatGPT Search, Gemini, Perplexity, Claude)
+const llmsTxt = [
+  "# HappyConvert",
+  "",
+  "> Free browser-based video and audio studio powered by FFmpeg WebAssembly (WASM). All editing, trimming, compressing, merging, and format conversion run locally inside the user's browser memory — no account, no watermarks, and no active server uploads.",
+  "",
+  "## Key Facts & Technical Scope",
+  `- Website: ${siteUrl}/ (English) and ${siteUrl}/zh/ (Simplified Chinese)`,
+  "- Pricing: Free to use, no signup, no watermarks, no cloud queue.",
+  "- Architecture: Client-side FFmpeg WebAssembly (`@ffmpeg/core` v0.12). Practical file size depends on device RAM (recommended under 1 GB on desktop browsers).",
+  "- Video formats: MP4, MOV, WebM, MKV, AVI, and animated GIF output.",
+  "- Audio input formats: MP3, M4A (AAC/ALAC), M4B, M4R, WAV, FLAC, OGG, OPUS, AIFF, APE (Monkey's Audio), WMA (WMAv1/WMAv2/WMA Pro), AMR/3GA, CAF, WavPack (WV), TTA, AC3/EAC3, DTS, WebM, MKA.",
+  "- Audio output formats: MP3, M4A (AAC), WAV (PCM), FLAC (lossless), OGG (Opus), OGG (Vorbis), AIFF.",
+  "- DRM policy: Only unencrypted standard media files are supported. DRM-encrypted streaming files (e.g., .mflac, .mgg, .qmc, .ncm, .kgm, .m4p) are not supported.",
+  "- Contact: support@happyconvert.app",
+  "",
+  "## Core Tools",
+  ...TOOL_PAGES.map((toolPage) => {
+    const en = localizedPage(toolPage, "en");
+    return `- [${en.title}](${absoluteUrl(toolPage.path, "en")}): ${en.description}`;
+  }),
+  "",
+  "## Dedicated Audio Format Converters",
+  ...AUDIO_CONVERSION_PAGES.map((presetPage) => {
+    const en = localizedPage(presetPage, "en");
+    return `- [${presetPage.shortLabel.en}](${absoluteUrl(presetPage.path, "en")}): ${en.description}`;
+  }),
+  "",
+  "## Documentation & Policies",
+  ...DOC_PAGES.map((docPage) => {
+    const en = localizedPage(docPage, "en");
+    return `- [${en.title}](${absoluteUrl(docPage.path, "en")}): ${en.description}`;
+  }),
+  "",
+  "## Technical Guides & Blog",
+  `- [All Technical Guides (${BLOG_PAGES.filter((p) => p.isArticle).length} bilingual articles)](${siteUrl}/blog/)`,
+  ...BLOG_PAGES
+    .filter((p) => p.isArticle)
+    .slice(-10)
+    .reverse()
+    .map((article) => {
+      const en = localizedPage(article, "en");
+      return `- [${en.title}](${absoluteUrl(article.path, "en")}): ${en.description}`;
+    }),
+  ""
+].join("\n");
+
+fs.writeFileSync(path.join(distDir, "llms.txt"), llmsTxt);
 
 const notFoundHtml = renderPageHtml(
   {
