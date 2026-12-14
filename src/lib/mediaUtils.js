@@ -87,6 +87,40 @@ export function isAudioFile(file) {
   return AUDIO_INPUT_EXTENSIONS.includes(match[1].toLowerCase());
 }
 
+export const DRM_PROTECTED_EXTENSIONS = [
+  "ncm",
+  "mflac",
+  "mflac0",
+  "mgg",
+  "mgg0",
+  "mgg1",
+  "qmc0",
+  "qmc3",
+  "qmcflac",
+  "qmcogg",
+  "kgm",
+  "kgma",
+  "vpr",
+  "kwm",
+  "m4p",
+  "xm",
+  "x2m",
+  "x3m",
+  "tm0",
+  "tm2",
+  "tm3",
+  "tm6"
+];
+
+/** Returns the matched DRM extension (lowercase) if the file is a known platform-encrypted format, else null. */
+export function getDrmExtension(file) {
+  if (!file?.name) return null;
+  const match = file.name.match(/\.([a-z0-9]+)$/i);
+  if (!match) return null;
+  const ext = match[1].toLowerCase();
+  return DRM_PROTECTED_EXTENSIONS.includes(ext) ? ext : null;
+}
+
 /* Helper: format bytes to human readable sizes */
 export function formatBytes(bytes) {
   if (bytes === 0) return "0 B";

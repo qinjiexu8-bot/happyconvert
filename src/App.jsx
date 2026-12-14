@@ -1,7 +1,7 @@
 import React, { useMemo, useRef, useState, useEffect } from "react";
 import { FFmpeg } from "@ffmpeg/ffmpeg";
 import { fetchFile } from "@ffmpeg/util";
-import { formatBytes, formatTime, parseTime, extensionFor, isExpectedOutputFormat, detectBinaryFormat, MEDIA_FILE_ACCEPT, isAudioFile } from "./lib/mediaUtils.js";
+import { formatBytes, formatTime, parseTime, extensionFor, isExpectedOutputFormat, detectBinaryFormat, MEDIA_FILE_ACCEPT, isAudioFile, getDrmExtension } from "./lib/mediaUtils.js";
 import {
   AUDIO_TARGET_FORMATS,
   MERGE_LIST_FILE,
@@ -305,6 +305,7 @@ export default function App() {
   const [audioTargetFormat, setAudioTargetFormat] = useState(() => activePageConfig.defaultAudioTarget || "mp3"); // see AUDIO_TARGET_FORMATS
   const [audioConvertKbps, setAudioConvertKbps] = useState("192k");
   const [audioPreviewError, setAudioPreviewError] = useState(false);
+  const [drmWarningExt, setDrmWarningExt] = useState(null);
   
   // Interactive Crop Box Dragging/Resizing States
   const [isDraggingCrop, setIsDraggingCrop] = useState(false);
@@ -615,6 +616,20 @@ export default function App() {
   // Loading File Callback (Auto-triggers WASM Core Engine load for UX efficiency)
   function selectFile(nextFile) {
     if (!nextFile) return;
+
+    const drmExt = getDrmExtension(nextFile);
+    if (drmExt) {
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      setFile(null);
+      setPreviewUrl("");
+      setAudioPreviewError(false);
+      setDrmWarningExt(drmExt);
+      setProgress(0);
+      addLog(t("drmNoticeDesc").replace("{ext}", drmExt), "error");
+      return;
+    }
+
+    setDrmWarningExt(null);
     if (previewUrl) URL.revokeObjectURL(previewUrl);
     
     const url = URL.createObjectURL(nextFile);
@@ -2700,7 +2715,10 @@ export default function App() {
                     type="file" 
                     accept={MEDIA_FILE_ACCEPT} 
                     hidden 
-                    onChange={(e) => selectFile(e.target.files[0])} 
+                    onChange={(e) => {
+                      selectFile(e.target.files[0]);
+                      e.target.value = "";
+                    }} 
                   />
                   {effectiveSelectedTool === "Audio" ? (
                     <>
@@ -2733,6 +2751,23 @@ export default function App() {
                     </>
                   )}
                 </div>
+                {drmWarningExt && (
+                  <div className="drm-warning-banner" role="alert">
+                    <div className="drm-warning-icon" aria-hidden="true">⚠️</div>
+                    <div className="drm-warning-body">
+                      <strong>{t("drmNoticeTitle")}</strong>
+                      <p>{t("drmNoticeDesc").replace("{ext}", drmWarningExt)}</p>
+                    </div>
+                    <button
+                      type="button"
+                      className="drm-warning-close"
+                      aria-label={lang === "zh" ? "关闭提示" : "Dismiss"}
+                      onClick={() => setDrmWarningExt(null)}
+                    >
+                      ×
+                    </button>
+                  </div>
+                )}
               </div>
             ) : (
               <div style={{ display: "flex", flexDirection: "column" }}>

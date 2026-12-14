@@ -4759,3 +4759,72 @@ body.light-theme .audio-studio-mode .related-guide-cat {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* DRM-Protected Format Pre-Check Warning Banner */
+.drm-warning-banner {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.42);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.drm-warning-icon {
+  font-size: 18px;
+  line-height: 1.3;
+  flex-shrink: 0;
+}
+
+.drm-warning-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.drm-warning-body strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #fbbf24;
+  margin-bottom: 3px;
+}
+
+.drm-warning-body p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+body.light-theme .drm-warning-banner {
+  background: #fffbeb;
+  border-color: #f59e0b;
+}
+
+body.light-theme .drm-warning-body strong {
+  color: #b45309;
+}
+
+body.light-theme .drm-warning-body p {
+  color: #78350f;
+}
+
+.drm-warning-close {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.drm-warning-close:hover {
+  background: rgba(245, 158, 11, 0.16);
+  color: var(--text-primary);
+}
