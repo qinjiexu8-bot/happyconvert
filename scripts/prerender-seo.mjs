@@ -99,7 +99,7 @@ const createSchema = (config, page, lang, canonicalUrl, enUrl, zhUrl) => {
   if (page.faqs?.length) {
     graph.push({
       "@type": "FAQPage",
-      mainEntity: page.faqs.slice(0, 6).map((faq) => ({
+      mainEntity: page.faqs.slice(0, 10).map((faq) => ({
         "@type": "Question",
         name: faq.q,
         acceptedAnswer: {
@@ -189,7 +189,7 @@ const renderStaticContent = (config, page, lang) => {
   const intro = conservativeCopy(page.subtitle || page.description, lang);
   const intent = conservativeCopy(page.intent || "", lang);
   const heading = conservativeCopy(page.seoH2 || page.title, lang);
-  const faqs = page.faqs?.slice(0, 4) || [];
+  const faqs = page.faqs?.slice(0, 10) || [];
 
   const articleSections = page.content?.slice(0, 4).map((section) => {
     const paragraphs = section.p?.map((text) => `<p>${escapeHtml(conservativeCopy(text, lang))}</p>`).join("") || "";

@@ -79,6 +79,66 @@ export const DEFAULT_PAGE = {
         en: "HappyConvert works on any modern browser that supports WebAssembly, including Chrome, Firefox, Edge, and Safari on Windows, macOS, Linux, and Android. For best performance, we recommend Chrome or Edge on a desktop computer.",
         zh: "HappyConvert 支持所有支持 WebAssembly 的现代浏览器，包括 Windows、macOS、Linux 和 Android 上的 Chrome、Firefox、Edge 和 Safari。为获得最佳性能，建议使用桌面电脑上的 Chrome 或 Edge。"
       }
+    },
+    {
+      q: {
+        en: "Which video and audio formats are supported?",
+        zh: "支持哪些视频和音频格式？"
+      },
+      a: {
+        en: "On the video side, HappyConvert handles common containers including MP4, MOV, WebM, MKV, AVI, and animated GIF output. On the audio side, it reads MP3, M4A (AAC/ALAC), M4B, WAV, FLAC, OGG, OPUS, AIFF, APE (Monkey's Audio), WMA, AMR/3GA, CAF, WavPack (WV), TTA, AC3/EAC3, DTS, and WebM/MKA, and exports MP3, M4A, WAV, FLAC, OGG (Opus/Vorbis), and AIFF.",
+        zh: "视频方面支持常见的 MP4、MOV、WebM、MKV、AVI 以及 GIF 动图导出；音频方面支持读取 MP3、M4A（AAC/ALAC）、M4B、WAV、FLAC、OGG、OPUS、AIFF、APE、WMA、AMR/3GA、CAF、WavPack（WV）、TTA、AC3/EAC3、DTS 与 WebM/MKA，并可导出为 MP3、M4A、WAV、FLAC、OGG（Opus/Vorbis）和 AIFF。"
+      }
+    },
+    {
+      q: {
+        en: "Is there a file size limit for converting or editing?",
+        zh: "转换或剪辑有文件大小限制吗？"
+      },
+      a: {
+        en: "We do not impose an artificial upload quota or paywall cap, because processing happens on your own device. However, browser WebAssembly memory has practical limits — files under 1 GB run reliably on most desktop computers, while phones and tablets work best with shorter clips.",
+        zh: "我们不设人为的云端上传配额或付费门槛，因为所有运算都在您的设备本地完成。但受限于浏览器 WebAssembly 内存上限，桌面电脑建议处理 1 GB 以内的视频或音频文件，手机和平板建议处理较短的片段以保持稳定。"
+      }
+    },
+    {
+      q: {
+        en: "Does HappyConvert add watermarks or reduce video and audio quality?",
+        zh: "导出的文件会加水印吗？转换会降低画质或音质吗？"
+      },
+      a: {
+        en: "Exports carry zero watermarks. When you use stream copy in Video Cutter or Merge Videos, the original encoded stream is copied without re-encoding so quality stays unchanged. When you re-encode (such as compressing video or converting FLAC to MP3), you control the CRF level or audio bitrate (128k–320k), or you can export WAV/FLAC to keep the source audio samples intact.",
+        zh: "导出的文件完全无水印。在视频剪切或合并中使用「流拷贝」模式时，不会重新编码，画质与音质保持原样；在需要重新编码的场景（如视频压缩或 FLAC 转 MP3），您可以自由调节 CRF 压缩等级或音频码率（128k–320k），也可以输出 WAV/FLAC 以保留源文件现有采样数据。"
+      }
+    },
+    {
+      q: {
+        en: "Why does the first task take a few seconds to initialize?",
+        zh: "为什么第一次处理需要几秒钟初始化引擎？"
+      },
+      a: {
+        en: "The first time you run a tool, your browser downloads and initializes the local FFmpeg WebAssembly core (around 30 MB). Once loaded in the tab — and cached by your browser — subsequent conversions start right away without waiting for remote server queues.",
+        zh: "首次使用工具时，浏览器需要先加载约 30 MB 的本地 FFmpeg WebAssembly 核心引擎。引擎初始化完成并被浏览器缓存后，后续任务即可直接开始运算，无需像传统网站那样等待远端服务器排队。"
+      }
+    },
+    {
+      q: {
+        en: "Can I convert DRM-protected streaming files (such as .mflac, .mgg, .ncm, or .m4p)?",
+        zh: "可以转换带平台加密的音乐文件（如 .mflac、.mgg、.ncm、.m4p）吗？"
+      },
+      a: {
+        en: "No. HappyConvert only converts unencrypted standard media files. Files wrapped in streaming-platform DRM encryption (such as Apple Music .m4p, QQ Music .mflac/.mgg/.qmc, or NetEase .ncm) cannot be decrypted here.",
+        zh: "不可以。HappyConvert 仅支持未加密的标准音视频文件，不支持破解或转换受流媒体平台 DRM 版权加密保护的专属格式（如 .mflac、.mgg、.qmc、.ncm、.kgm 或 .m4p）。"
+      }
+    },
+    {
+      q: {
+        en: "What happens to my files after conversion? Are they stored anywhere?",
+        zh: "转换完成后我的文件会被保存吗？关闭网页后还在吗？"
+      },
+      a: {
+        en: "Because your media files are not actively uploaded to our servers, there is no remote copy to store or delete. Input files and generated outputs live temporarily inside your browser tab's memory and are cleared as soon as you close or refresh the page.",
+        zh: "由于您的音视频文件不会被主动上传到我们的服务器，远端不存在任何文件副本。导入的文件和导出的结果仅临时存放在当前浏览器标签页的内存中，关闭或刷新页面后即自动清空，记得及时点击下载保存。"
+      }
     }
   ]
 };
