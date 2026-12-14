@@ -2,7 +2,7 @@
 export const TRANSLATIONS = {
   en: {
     // topbar & brand
-    logoSub: "Sandboxed browser media utility",
+    logoSub: "Online Video & Audio Tools",
     brandTitle: "HappyConvert",
     privateBadge: "Private Browser Compute",
     engineReady: "✓ Core Engine Ready",
@@ -36,7 +36,7 @@ export const TRANSLATIONS = {
 
     // cards & titles
     inputCardTitle: "Media Input",
-    localOnly: "100% Secure",
+    localOnly: "Local Processing",
     dragText: "Drag media or click to load",
     formatsText: "Supports MP4, WebM, MOV, MKV, MP3, WAV",
     audioFormatsText: "Supports FLAC, M4A, APE, WMA, OPUS, OGG, AMR, WAV, CAF, WV, TTA, AC3, DTS & WebM",
@@ -239,7 +239,7 @@ logWasmSuccess: "FFmpeg WASM environment initialized successfully. Local compute
   },
   zh: {
     // topbar & brand
-    logoSub: "沙盒化浏览器本地媒体处理工具",
+    logoSub: "免费在线音视频工具",
     brandTitle: "HappyConvert",
     privateBadge: "浏览器本地计算 (安全)",
     engineReady: "✓ 核心引擎就绪",
@@ -273,7 +273,7 @@ logWasmSuccess: "FFmpeg WASM environment initialized successfully. Local compute
 
     // cards & titles
     inputCardTitle: "媒体输入",
-    localOnly: "100% 本地运行",
+    localOnly: "本地处理",
     dragText: "拖拽媒体文件或点击此处加载",
     formatsText: "支持 MP4, WebM, MOV, MKV, MP3, WAV 等格式",
     audioFormatsText: "支持 FLAC、M4A、APE、WMA、OPUS、OGG、AMR、WAV、CAF、WV、TTA、AC3、DTS、WebM 等格式",

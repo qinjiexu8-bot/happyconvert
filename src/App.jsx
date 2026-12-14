@@ -1718,10 +1718,6 @@ export default function App() {
         </div>
 
         <div className="topbar-status">
-          <div className="local-badge" title={t("privateBadge")}>
-            <span className="local-badge-dot"></span>
-            {t("privateBadge")}
-          </div>
           <button 
             className={`wasm-badge ${isLoaded ? "loaded" : isWorking ? "loading" : ""}`}
             onClick={loadFFmpeg}
