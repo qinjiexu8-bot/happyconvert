@@ -946,8 +946,8 @@ export const DOC_PAGES = [
       zh: "隐私政策 - HappyConvert 快乐转码"
     },
     description: {
-      en: "Privacy policy for HappyConvert. We guarantee 100% local processing with zero file uploads and zero tracking.",
-      zh: "HappyConvert 快乐转码工作室的隐私政策。我们承诺 100% 本地处理，零文件上传，零数据追踪。"
+      en: "Privacy policy for HappyConvert. Your media files are processed locally in your browser with no file uploads, alongside transparent local-storage and advertising cookie disclosures.",
+      zh: "HappyConvert 快乐转码工作室的隐私政策。您的音视频文件均在浏览器本地处理、无需上传，并透明披露本地存储与第三方广告 Cookie 规范。"
     },
     faqs: []
   },

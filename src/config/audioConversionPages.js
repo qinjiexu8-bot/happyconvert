@@ -405,6 +405,26 @@ export const AUDIO_CONVERSION_PAGES = [
           en: "Apple's native media frameworks (iOS Files, QuickTime, Apple Music) do not natively support OGG Vorbis containers. Converting OGG to MP3 or M4A makes them playable across Apple devices.",
           zh: "苹果系统的原生播放框架（iOS 文件、QuickTime 等）默认不支持 OGG 容器。将 OGG 转为 MP3 或 M4A 即可在所有苹果设备上正常播放。"
         }
+      },
+      {
+        q: {
+          en: "What bitrate should I choose when converting OGG to MP3?",
+          zh: "OGG 转 MP3 应该选什么码率？"
+        },
+        a: {
+          en: "Because OGG is already a lossy format, 192 kbps MP3 usually keeps sound quality close to the source without bloating file size. If you are preparing game sound effects for video editing, choose WAV instead.",
+          zh: "OGG 本身是有损编码，转成 192 kbps MP3 通常就能很好地保留原有听感且体积适中；如果要把游戏音效放进剪辑软件，建议直接输出 WAV。"
+        }
+      },
+      {
+        q: {
+          en: "Does this support both OGG Vorbis and OGG Opus files?",
+          zh: "同时支持 OGG Vorbis 和 OGG Opus 编码吗？"
+        },
+        a: {
+          en: "Yes. Both Vorbis and Opus streams inside .ogg or .oga containers are decoded locally in your browser by FFmpeg WebAssembly.",
+          zh: "支持。无论 .ogg 或 .oga 容器内部是 Vorbis 还是 Opus 编码，内置 FFmpeg WebAssembly 引擎都会在浏览器本地自动识别并解码。"
+        }
       }
     ]
   }),
@@ -511,6 +531,26 @@ export const AUDIO_CONVERSION_PAGES = [
           en: "Uncompressed 16-bit 44.1 kHz stereo WAV uses about 1,411 kbps. Converting to 192 kbps MP3 reduces file size by roughly 85%, and 320 kbps MP3 reduces it by about 75%.",
           zh: "标准 16-bit 44.1 kHz 立体声 WAV 码率约为 1,411 kbps。转为 192 kbps MP3 后体积大约减少 85%，转为 320 kbps MP3 也能减少约 75%。"
         }
+      },
+      {
+        q: {
+          en: "When should I keep WAV instead of converting to MP3?",
+          zh: "什么情况下应该保留 WAV 而不是转成 MP3？"
+        },
+        a: {
+          en: "Keep WAV if you are still mixing, mastering, or editing the audio in a DAW or video editor. Convert to MP3 (192k or 320k) for final delivery, email attachments, chat sharing, or portable playback.",
+          zh: "如果音频还需要继续混音、母带或导入剪辑软件二次编辑，建议保留 WAV；如果已经定稿需要发微信、传邮件或放进车机播放，转成 192k/320k MP3 更实用。"
+        }
+      },
+      {
+        q: {
+          en: "Can I shrink a WAV file without using lossy compression?",
+          zh: "有没有办法缩小 WAV 体积但又不使用有损压缩？"
+        },
+        a: {
+          en: "Yes — switch the output format card from MP3 to FLAC. FLAC typically cuts WAV size by 30–50% while preserving the exact PCM samples from your source file.",
+          zh: "可以。把输出格式卡片切换为 FLAC，通常能把 WAV 体积缩小 30%–50%，同时完整保留源文件现有的 PCM 采样数据。"
+        }
       }
     ]
   }),
@@ -558,6 +598,26 @@ export const AUDIO_CONVERSION_PAGES = [
         a: {
           en: "Yes. Both audio-only WebM/MKA files and WebM videos are supported; any video track is discarded automatically during audio export.",
           zh: "都可以。无论是纯音频 WebM/MKA 还是带画面的 WebM 视频都能直接拖入，导出时会自动丢弃视频流。"
+        }
+      },
+      {
+        q: {
+          en: "Why won't my car stereo or iPhone open .webm or .mka files?",
+          zh: "为什么车机或 iPhone 打不开下载下来的 .webm 或 .mka 文件？"
+        },
+        a: {
+          en: "WebM and Matroska (.mka) are web/open containers designed for browsers and desktop media players. Most factory car USB systems and iOS native apps expect MP3 or M4A instead.",
+          zh: "WebM 和 Matroska（.mka）是面向网页和桌面播放器的开源容器，绝大多数原厂车载 U 盘和 iOS 原生应用只识别 MP3 或 M4A。"
+        }
+      },
+      {
+        q: {
+          en: "Are my WebM/MKA files uploaded to a server for extraction?",
+          zh: "转换 WebM/MKA 时文件会上传到服务器吗？"
+        },
+        a: {
+          en: "No. Extraction and transcoding happen locally in your browser's WebAssembly memory, so large recordings do not need to be uploaded over your network.",
+          zh: "不会。音轨分离和转码都在浏览器本地 WebAssembly 内存中完成，不需要通过网络上传文件。"
         }
       }
     ]
@@ -607,6 +667,26 @@ export const AUDIO_CONVERSION_PAGES = [
           en: "CAF stands for Core Audio Format, developed by Apple for macOS and iOS apps like GarageBand and Logic Pro. Converting to MP3 or WAV lets you play and share it on non-Apple devices.",
           zh: "CAF 是苹果开发的 Core Audio Format 容器，常见于 GarageBand、Logic Pro 及部分 iOS 录音应用。转为 MP3 或 WAV 后即可在 Windows 和安卓设备上正常播放。"
         }
+      },
+      {
+        q: {
+          en: "Can I convert CAF loops to WAV for Windows DAWs?",
+          zh: "可以把苹果 CAF 采样素材转成 WAV 给 Windows 编曲软件用吗？"
+        },
+        a: {
+          en: "Yes. Switch the output format card to WAV (uncompressed PCM) so your GarageBand or Logic loops open cleanly in FL Studio, Ableton Live, Audacity, or Premiere on Windows.",
+          zh: "可以。将输出格式卡片切换为 WAV（未压缩 PCM），即可把 GarageBand 或 Logic 的采样素材无障碍导入 Windows 下的 FL Studio、Ableton、Audacity 或 Premiere。"
+        }
+      },
+      {
+        q: {
+          en: "Why can't Chrome or Edge preview my .caf file before conversion?",
+          zh: "为什么 Chrome 或 Edge 在转换前无法试听 .caf 文件？"
+        },
+        a: {
+          en: "Non-Safari browsers do not include a native Apple CAF demuxer. That only affects the preview bar — clicking Start Processing hands the file to FFmpeg WebAssembly, which decodes CAF locally.",
+          zh: "除 Safari 外的浏览器通常不内置苹果 CAF 解封装器，因此预览条无法试听属正常现象；直接点击「立即开始处理」即可由内置 FFmpeg WebAssembly 完成本地解码。"
+        }
       }
     ]
   }),
@@ -655,6 +735,26 @@ export const AUDIO_CONVERSION_PAGES = [
           en: "Yes. FFmpeg automatically downmixes multi-channel AC3, E-AC3, and DTS streams to stereo when encoding MP3 so they play cleanly on standard speakers and headphones.",
           zh: "可以。编码为 MP3 时，FFmpeg 会自动将多声道 AC3、E-AC3 或 DTS 下混为双声道立体声，确保在手机、耳机和普通音响上正常播放。"
         }
+      },
+      {
+        q: {
+          en: "Why do AC3 and DTS tracks have no sound in browsers or basic video players?",
+          zh: "为什么 AC3 和 DTS 音轨在浏览器或普通播放器里没有声音？"
+        },
+        a: {
+          en: "Dolby Digital (AC3/E-AC3) and DTS require licensed hardware or software decoders that web browsers, many mobile players, and basic car stereos omit. Converting to MP3, M4A, or WAV removes that compatibility barrier.",
+          zh: "杜比数字（AC3/E-AC3）和 DTS 属于影院多声道编码，浏览器、大量手机原生播放器和普通车机默认不包含其解码授权。转为 MP3、M4A 或 WAV 即可正常发声。"
+        }
+      },
+      {
+        q: {
+          en: "Should I convert AC3/DTS to MP3 or WAV for video editing?",
+          zh: "如果要在剪辑软件里使用 AC3/DTS 音轨，选 MP3 还是 WAV？"
+        },
+        a: {
+          en: "Choose WAV for timeline editing to avoid re-encoding artifacts, or 320 kbps MP3 if you want a smaller standalone music/dialogue file for portable playback.",
+          zh: "剪辑后期建议选 WAV 以避免二次有损压缩；如果只是导出纯音频在手机或车机上收听，选 320 kbps MP3 即可。"
+        }
       }
     ]
   }),
@@ -702,6 +802,26 @@ export const AUDIO_CONVERSION_PAGES = [
         a: {
           en: "Yes. Both WavPack and TTA are lossless codecs; decoding them to FLAC or WAV preserves the exact PCM audio samples present in the source file.",
           zh: "可以。WavPack 和 TTA 本身都是无损编码，将它们解码并输出为 FLAC 或 WAV 即可完整保留源文件中的现有 PCM 采样数据。"
+        }
+      },
+      {
+        q: {
+          en: "Why don't phones or car stereos recognize WavPack (.wv) and True Audio (.tta)?",
+          zh: "为什么手机和车机都不认识 WavPack (.wv) 和 True Audio (.tta)？"
+        },
+        a: {
+          en: "WV and TTA are niche audiophile lossless formats mainly supported by desktop players like foobar2000. Converting them to FLAC (lossless) or 320 kbps MP3 makes them usable on everyday devices.",
+          zh: "WV 和 TTA 属于小众发烧友无损格式，通常只有 foobar2000 等桌面专业播放器支持。转为通用的 FLAC（无损）或 320 kbps MP3 后，日常手机和车机就能直接播放。"
+        }
+      },
+      {
+        q: {
+          en: "Does converting large .wv or .tta files require uploading them online?",
+          zh: "转换较大的 .wv 或 .tta 无损文件需要上传到云端吗？"
+        },
+        a: {
+          en: "No. Decoding runs locally inside your browser via FFmpeg WebAssembly, saving upload bandwidth; practical file size depends on your device's available RAM.",
+          zh: "不需要。解码通过 FFmpeg WebAssembly 在您的浏览器本地完成，不消耗上传流量；实际可处理体积取决于设备可用内存。"
         }
       }
     ]

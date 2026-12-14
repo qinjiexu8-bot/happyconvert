@@ -2062,7 +2062,7 @@ export default function App() {
                       为了支撑基础的域名托管与全球基础 CDN 流量运维支出，并确保所有高规格转码与剪切工具能够对全球创作者免费使用开放且绝不添加商业水印，我们在页面底部等非侵入式区域接入了 Google AdSense 广告服务。
                     </p>
                     <p style={{ marginBottom: "16px" }}>
-                      根据 Google 广告网络合规规范，特此声明：Google 及其第三方合作广告网络会使用 Cookie（包括 DoubleClick DART Cookie），依据用户针对本网站或互联网上其他网站的过往访问记录来展示非敏感的展示型型广告。用户随时可以通过访问 Google 广告设置页面 (<a href="https://www.google.com/settings/ads" target="_blank" rel="noreferrer" style={{ color: "var(--accent-purple)", textDecoration: "underline" }}>https://www.google.com/settings/ads</a>) 停用个性化广告推送。
+                      根据 Google 广告网络合规规范，特此声明：Google 及其第三方合作广告网络会使用 Cookie（包括 DoubleClick DART Cookie），依据用户针对本网站或互联网上其他网站的过往访问记录来展示非敏感的展示型广告。用户随时可以通过访问 Google 广告设置页面 (<a href="https://www.google.com/settings/ads" target="_blank" rel="noreferrer" style={{ color: "var(--accent-purple)", textDecoration: "underline" }}>https://www.google.com/settings/ads</a>) 停用个性化广告推送。
                     </p>
 
                     <h2 style={{ fontSize: "18px", fontWeight: "700", marginTop: "28px", marginBottom: "12px", color: "var(--text-primary)", borderBottom: "1px solid var(--border-color)", paddingBottom: "8px" }}>5. 网站基础日志与 DDoS 安全防护</h2>
@@ -2088,7 +2088,7 @@ export default function App() {
                 ) : (
                   <>
                     <p style={{ marginBottom: "16px", fontSize: "14px", fontWeight: "600", color: "var(--text-tertiary)" }}>
-                      Last Updated and Effective Date: July 8, 2026
+                      Last Updated and Effective Date: December 14, 2026
                     </p>
                     <p style={{ marginBottom: "24px" }}>
                       HappyConvert ("we," "our," or "the Studio") is dedicated to protecting the privacy and data security of creators, developers, and businesses worldwide. Unlike traditional online converters (such as Clideo, Kapwing, 123apps, or Canva) that require uploading media files to remote cloud servers, we utilize an offline-first WebAssembly architecture. This Privacy Policy transparently explains our zero-upload commitment and how we safeguard your anonymity through client-side computing.
@@ -2226,7 +2226,7 @@ export default function App() {
                 ) : (
                   <>
                     <p style={{ marginBottom: "16px", fontSize: "14px", fontWeight: "600", color: "var(--text-tertiary)" }}>
-                      Last Updated and Effective Date: July 8, 2026
+                      Last Updated and Effective Date: December 14, 2026
                     </p>
                     <p style={{ marginBottom: "24px" }}>
                       Welcome to HappyConvert ("we," "our," or "the Studio"). These Terms of Service ("Terms") constitute a legally binding agreement between you (an individual, business, or entity) and our development team governing your access to and use of our browser-based video editing, format conversion, and media processing suite. Unlike traditional cloud-based competitors (such as Clideo, Kapwing, or 123apps) that charge for bandwidth or mandate watermark overlays, our tools are built on an offline-first WebAssembly architecture. By accessing, browsing, or utilizing any feature of this website, you acknowledge that you have read, understood, and agree to be bound by these Terms.
@@ -2555,14 +2555,6 @@ export default function App() {
         <h1 className="hero-title" dangerouslySetInnerHTML={{ __html: activePage.h1 }}></h1>
         <p className="hero-subtitle">{activePage.subtitle}</p>
       </section>
-
-      {/* Google AdSense: Horizontal Top Banner */}
-      <div className="adsense-slot ads-horizontal">
-        <div className="adsense-placeholder">
-          <span className="adsense-tag">{lang === "zh" ? "广告" : "SPONSOR"}</span>
-          <span className="adsense-title">{lang === "zh" ? "Google AdSense 广告预留位" : "Google AdSense Reserved Slot"}</span>
-        </div>
-      </div>
 
       {/* Main Grid Workspace */}
       <main className="studio-workspace vertical-stack" role="main">
@@ -4006,14 +3998,6 @@ export default function App() {
           )}
         </div>
       </section>
-
-      {/* Google AdSense: Horizontal Bottom Banner */}
-      <div className="adsense-slot ads-horizontal ads-bottom">
-        <div className="adsense-placeholder">
-          <span className="adsense-tag">{lang === "zh" ? "广告" : "SPONSOR"}</span>
-          <span className="adsense-title">{lang === "zh" ? "Google AdSense 广告预留位" : "Google AdSense Reserved Slot"}</span>
-        </div>
-      </div>
         </>
       )}
 
