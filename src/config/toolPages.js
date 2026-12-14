@@ -246,6 +246,36 @@ export const TOOL_PAGES = [
           en: "Processing time depends on video duration, resolution, frame rate, codec, and your CPU. As a rough browser-based estimate: a 13MB MP4 to WebM job can take around 5 minutes on some devices; 100MB WebM conversion can take 30+ minutes; 300MB may take 1-2 hours or fail because of browser memory; 500MB+ is not recommended for WebM conversion. MP4 exports and audio extraction are usually much faster.",
           zh: "处理时间取决于视频时长、分辨率、帧率、编码复杂度和电脑 CPU。以浏览器本地处理粗略估算：13MB 的 MP4 转 WebM 在部分设备上可能约 5 分钟；100MB 转 WebM 可能 30 分钟以上；300MB 可能 1-2 小时甚至因浏览器内存失败；500MB 以上不建议做 WebM 转换。MP4 导出和音频提取通常快很多。"
         }
+      },
+      {
+        q: {
+          en: "Why won't my iPhone MOV video play on Windows, and how do I fix it?",
+          zh: "为什么 iPhone 拍的 MOV 视频在 Windows 上打不开？怎么解决？"
+        },
+        a: {
+          en: "Modern iPhones often record MOV files using HEVC (H.265), which Windows Media Player and older editors lack by default. Click the one-click iPhone MOV to MP4 preset to re-encode into widely compatible H.264 + AAC MP4.",
+          zh: "新款 iPhone 默认常使用 HEVC（H.265）编码拍摄 MOV，Windows 自带播放器和部分剪辑软件默认缺少对应解码器。直接点击「iPhone MOV 转 MP4」预设即可转为通用 H.264 + AAC 编码的 MP4。"
+        }
+      },
+      {
+        q: {
+          en: "When should I use Stream Copy vs. H.264 re-encoding in Video Converter?",
+          zh: "视频转码时，什么时候选「流拷贝」，什么时候选重新编码？"
+        },
+        a: {
+          en: "Choose Stream Copy when only changing the wrapper (for example, remuxing an H.264 MKV or MOV into MP4) — it finishes quickly with no second round of compression. Choose H.264 re-encoding when the source codec (such as HEVC, VP9, or AVI) is rejected by your target device.",
+          zh: "如果源文件本身已经是 H.264 编码、只是想换封装外壳（如 MKV/MOV 换壳 MP4），选「流拷贝」速度最快且不产生二次压缩；如果目标设备不认原编码（如 HEVC、VP9 或老 AVI），则需选 H.264 重新编码。"
+        }
+      },
+      {
+        q: {
+          en: "Does converting a video keep the original audio track in sync?",
+          zh: "转换视频格式后，声音和画面会保持同步吗？"
+        },
+        a: {
+          en: "Yes. FFmpeg preserves stream timestamps during conversion and encodes audio into standard AAC (for MP4/MOV/MKV) or Vorbis (for WebM) so playback stays synchronized across phones and desktop players.",
+          zh: "会的。FFmpeg 会保留原始时间戳，并将音频编码为标准 AAC（MP4/MOV/MKV）或 Vorbis（WebM），确保手机和电脑播放时音画同步。"
+        }
       }
     ]
   },
@@ -324,6 +354,46 @@ export const TOOL_PAGES = [
         a: {
           en: "Large trims can work when your device has enough memory, especially in Lossless Stream Copy mode. Browser memory still matters, so for stability we recommend keeping files under 1GB and using a desktop browser for large clips.",
           zh: "如果设备内存充足，尤其是使用无损流拷贝模式时，大文件剪切也可以完成。但浏览器内存仍是硬限制；为保证稳定，建议 1GB 以内文件优先使用桌面浏览器处理。"
+        }
+      },
+      {
+        q: {
+          en: "Why does Stream Copy sometimes start 1–2 seconds earlier than my exact timestamp?",
+          zh: "为什么「流拷贝」剪切的开头有时会比设定时间早 1–2 秒？"
+        },
+        a: {
+          en: "Stream Copy does not decode video frames, so it can only split cleanly on the nearest keyframe (I-frame). If you need frame-accurate cutting down to the exact tenth of a second, switch to Re-encode mode.",
+          zh: "因为流拷贝模式不解码画面，只能在最近的关键帧（I 帧）处切分。如果您需要精确到 0.1 秒的帧级裁切，只需切换为「重新编码」模式即可。"
+        }
+      },
+      {
+        q: {
+          en: "Can I trim a video without losing audio or subtitles?",
+          zh: "剪切视频时会保留原来的声音吗？"
+        },
+        a: {
+          en: "Yes. Both Stream Copy and Re-encode modes keep the matching audio segment aligned with your chosen start and end times.",
+          zh: "会的。无论是流拷贝还是重新编码模式，都会按您选定的起止时间同步截取对应的音轨。"
+        }
+      },
+      {
+        q: {
+          en: "Can I cut an MP3 or WAV audio file with this cutter too?",
+          zh: "这个剪切工具也能用来剪辑 MP3 或 WAV 音频吗？"
+        },
+        a: {
+          en: "Yes. You can load an audio file, pick the start and end range on the timeline, and export the trimmed audio clip directly in your browser.",
+          zh: "可以。您可以直接导入音频文件，在时间轴上选好起止区间并导出截取后的音频片段。"
+        }
+      },
+      {
+        q: {
+          en: "Does the exported video clip have a watermark?",
+          zh: "剪切导出的视频会有水印吗？"
+        },
+        a: {
+          en: "No. HappyConvert never adds watermarks, branding overlays, or artificial resolution caps to trimmed videos.",
+          zh: "不会。HappyConvert 不会在剪切后的视频中添加任何水印、片尾广告或强制降画质。"
         }
       }
     ]
@@ -414,6 +484,36 @@ export const TOOL_PAGES = [
           en: "Your videos are private. The compression runs locally in your web browser using WebAssembly, so your videos never leave your machine for processing.",
           zh: "您的视频是私密的。压缩过程通过 WebAssembly 在浏览器本地运行，视频不会为了处理而离开您的电脑。"
         }
+      },
+      {
+        q: {
+          en: "How can I compress a video under 25 MB for Gmail, WeChat, or Discord?",
+          zh: "怎么把视频压缩到 25 MB 以内，方便发邮件、微信或 Discord？"
+        },
+        a: {
+          en: "Start with Balanced (CRF 23) and scale 1080p or 4K footage down to 720p. If the clip is still over 25 MB, switch to High Compression (CRF 30) or 480p resolution, or trim unused footage first.",
+          zh: "建议先选「均衡模式（CRF 23）」并将 1080p/4K 分辨率缩放到 720p；如果依然超过 25 MB，再切换为「高压缩（CRF 30）」或 480p，或先用视频剪切去掉多余片段。"
+        }
+      },
+      {
+        q: {
+          en: "Why did my compressed video end up almost the same size as the original?",
+          zh: "为什么有些视频压缩完后体积变化不大？"
+        },
+        a: {
+          en: "Videos downloaded from TikTok, YouTube, or messaging apps are already heavily compressed at low bitrates. To shrink an already-compressed video further, lower the resolution (for example, 1080p to 720p) or pick a higher CRF setting.",
+          zh: "从抖音、B站或聊天软件保存的视频本身已经过深度压缩，码率本来就很低。要进一步缩小体积，需要配合降低分辨率（如 1080p 降到 720p）或选择更高的 CRF 压缩等级。"
+        }
+      },
+      {
+        q: {
+          en: "Which preset keeps screen recordings and text sharp while shrinking size?",
+          zh: "压缩软件录屏或 PPT 演示时，怎么选参数文字才不会糊？"
+        },
+        a: {
+          en: "Keep the original resolution (do not downscale to 480p) and use High Quality (CRF 18) or Balanced (CRF 23). Screen recordings have large static areas, so H.264 CRF compresses them efficiently while keeping small text readable.",
+          zh: "保持原分辨率不要过度缩放，压缩等级选「高质量（CRF 18）」或「均衡（CRF 23）」。录屏画面静止区域多，CRF 能在显著瘦身的同时保住小字清晰度。"
+        }
       }
     ]
   },
@@ -492,6 +592,46 @@ export const TOOL_PAGES = [
         a: {
           en: "GIF is an uncompressed frame sequence format, so file sizes can grow rapidly. To keep your GIF under 2MB or 5MB: 1) Keep the duration under 5 seconds, 2) Lower the Width to 320px or 480px, and 3) Set the framerate to 10 FPS.",
           zh: "因为 GIF 是一种缺乏帧间压缩的古老序列图格式，如果分辨率太高或时间太长，体积容易暴增。要让动图轻松通过微信或表情包平台体积检查（通常要求 2MB 或 5MB 内），最有效的秘诀是：1）控制片段时长在 5 秒以内；2）把像素宽度降至 320px 或 480px；3）将帧率设为 10 FPS。"
+        }
+      },
+      {
+        q: {
+          en: "Does an animated GIF keep the video's sound?",
+          zh: "视频转成 GIF 动图后还会保留声音吗？"
+        },
+        a: {
+          en: "No. The GIF image format does not support audio tracks by specification. If you need sound along with looping playback, keep the clip as a short compressed MP4 instead.",
+          zh: "不会。GIF 图像标准本身不支持音轨。如果您既需要短循环又需要声音，建议改用「视频剪切 + 视频压缩」导出短 MP4。"
+        }
+      },
+      {
+        q: {
+          en: "What FPS should I pick for smooth UI demos vs. chat reactions?",
+          zh: "做软件界面演示和做聊天表情包，帧率（FPS）分别选多少合适？"
+        },
+        a: {
+          en: "For chat memes and reactions, 10 FPS looks lively while keeping file size small. For software walkthroughs or smooth cursor movement in documentation, 15 FPS at 640px width is a practical sweet spot.",
+          zh: "聊天表情包选 10 FPS 就能兼顾流畅与小体积；产品教程、代码或鼠标操作演示建议选 15 FPS 搭配 640px 宽度。"
+        }
+      },
+      {
+        q: {
+          en: "Can I convert only a 4-second part of a long MP4 into a GIF?",
+          zh: "可以从一段很长的 MP4 里只截取 4 秒做成 GIF 吗？"
+        },
+        a: {
+          en: "Yes. Use the built-in timeline handles to mark the exact start and end timestamps — only that selected segment is decoded and turned into a GIF.",
+          zh: "可以。直接拖动页面上的时间轴双滑块选定起止时间，引擎只会针对您选中的短短几秒生成 GIF，无需先剪视频。"
+        }
+      },
+      {
+        q: {
+          en: "Why does my GIF look sharper here than on basic online tools?",
+          zh: "为什么这里导出的 GIF 色彩和清晰度比普通在线工具更好？"
+        },
+        a: {
+          en: "We run FFmpeg's two-pass palettegen + paletteuse pipeline with Lanczos scaling, building a custom 256-color palette tailored to your clip instead of using a generic web palette.",
+          zh: "我们调用了 FFmpeg 的 palettegen + paletteuse 双通道自适应调色板与 Lanczos 缩放算法，会针对您的具体画面单独计算最优 256 色表，有效减少色块和噪点。"
         }
       }
     ]
@@ -582,6 +722,36 @@ export const TOOL_PAGES = [
           en: "The exported file carries no watermark, no audio tag and no paywall. The real limit is your device: both the source file and the decoded audio have to fit in your browser's memory at the same time, so multi-hour recordings are best handled on a desktop browser with plenty of free RAM.",
           zh: "导出的音频里不会有水印提示音、插播广告音，也没有付费门槛。真正的限制来自设备：源文件和解码后的音频需要同时放进浏览器内存，因此几个小时的超长录音建议在内存充足的桌面浏览器上处理。"
         }
+      },
+      {
+        q: {
+          en: "Can I extract audio from only a specific part of a video?",
+          zh: "可以只提取视频里某一段（例如 01:10 到 02:30）的声音吗？"
+        },
+        a: {
+          en: "Yes. After loading the video, drag the start and end handles on the timeline (or type exact timestamps) to export audio only from that segment.",
+          zh: "可以。导入视频后，拖动页面时间轴的起止滑块或直接输入精确时间戳，系统只会导出您框选的那一段音频。"
+        }
+      },
+      {
+        q: {
+          en: "What if I want FLAC, M4A, or OGG instead of MP3 or WAV?",
+          zh: "如果我想从视频里导出 FLAC、M4A 或 OGG 音频怎么办？"
+        },
+        a: {
+          en: "Open our Audio Converter page (/convert-audio/) and drop your video file there — it drops the video track automatically and exports MP3, M4A, WAV, FLAC, OGG (Opus/Vorbis), or AIFF.",
+          zh: "直接打开我们的「音频格式转换（/convert-audio/）」页面并拖入视频文件，它同样会自动剔除画面，并支持导出 MP3、M4A、WAV、FLAC、OGG 和 AIFF。"
+        }
+      },
+      {
+        q: {
+          en: "Why did extraction fail on a silent screen recording?",
+          zh: "为什么有些无声录屏提取音频时会失败？"
+        },
+        a: {
+          en: "Some screen recorders save video-only files with no audio stream inside. Check whether the source video actually plays sound before running audio extraction.",
+          zh: "部分录屏软件在未勾选麦克风/系统声音时会生成不含音轨的纯画面文件。请先确认原视频本身带有声音再执行提取。"
+        }
       }
     ]
   },
@@ -670,6 +840,36 @@ export const TOOL_PAGES = [
         a: {
           en: "100% free with no watermarks! When you crop your video, we re-encode the frame using professional-grade H.264 high-profile encoding, ensuring your cropped video remains sharp and vibrant without any branding overlays.",
           zh: "100% 免费使用，导出视频绝无水印！在对画面进行物理边缘裁切时，HappyConvert 会使用 H.264 High-Profile 编码重新渲染，让裁切后的视频画面保持清晰、色彩正常，不会添加任何商业水印。"
+        }
+      },
+      {
+        q: {
+          en: "Can I use Video Cropper to remove black bars or corner logos?",
+          zh: "可以用画面裁切去掉视频四周的黑边或角落水印吗？"
+        },
+        a: {
+          en: "Yes. Drag the crop frame handles inward over the preview until the black bars or unwanted edges sit outside the selection box, then export cleanly.",
+          zh: "可以。在预览画面上向内拖动选框边缘，把黑边或不需要的角落排除在选框之外，点击导出即可得到干净画面。"
+        }
+      },
+      {
+        q: {
+          en: "Does cropping a video affect the audio track?",
+          zh: "裁切视频画面会影响原来的声音吗？"
+        },
+        a: {
+          en: "No. Cropping only trims the visual frame dimensions; your audio track stays intact and synchronized with the cropped video.",
+          zh: "不会。画面裁切只改变视觉宽高区域，原视频的音频轨会被完整保留并与画面保持同步。"
+        }
+      },
+      {
+        q: {
+          en: "Why does cropping take longer than lossless trimming?",
+          zh: "为什么画面裁切比无损剪切花的时间更长？"
+        },
+        a: {
+          en: "Changing the pixel dimensions of every frame requires decoding and re-encoding the video with H.264, which uses more CPU than stream-copy trimming. Running on a desktop browser gives the smoothest speed.",
+          zh: "裁切改变了每一帧的像素尺寸，必须解码并重新用 H.264 编码，因此比直接流拷贝更吃 CPU。建议使用桌面电脑浏览器以获得更快速度。"
         }
       }
     ]
@@ -760,6 +960,36 @@ export const TOOL_PAGES = [
           en: "There is no fixed clip count imposed by the tool; what limits you is memory. Every added clip plus the joined output has to fit in your browser's memory at the same time, so a handful of short clips merges comfortably, while many long 4K clips are better handled on a desktop with plenty of free RAM and in smaller batches.",
           zh: "工具本身没有写死的片段数量上限，真正的约束是内存。所有加入的片段加上合并后的输出需要同时放进浏览器内存，因此几段短视频合并很轻松；如果是一堆很长的 4K 片段，建议在内存充足的桌面电脑上分批合并。"
         }
+      },
+      {
+        q: {
+          en: "Can I merge a vertical phone video with a horizontal desktop recording?",
+          zh: "可以把竖屏手机视频和横屏电脑录屏合并在一起吗？"
+        },
+        a: {
+          en: "Yes. Switch to Unified Re-encode mode — HappyConvert automatically normalizes resolution, aspect ratio (with centered padding), frame rate, and 48 kHz stereo audio so mixed clips play smoothly as one MP4.",
+          zh: "可以。选择「统一重编码」模式，HappyConvert 会自动统一分辨率、画面比例（自动居中黑边适配）、帧率和 48 kHz 立体声音轨，确保不同来源的片段流畅拼接。"
+        }
+      },
+      {
+        q: {
+          en: "What happens if one of my clips has no audio track?",
+          zh: "如果要合并的片段里有一段没有声音，会报错吗？"
+        },
+        a: {
+          en: "In Unified Re-encode mode, HappyConvert detects silent clips automatically and inserts a matching silent audio stream so the remaining clips keep their sound without aborting the merge.",
+          zh: "在「统一重编码」模式下，HappyConvert 会自动检测无音轨片段并补齐静音流，不会导致合并中断，其他有声片段的声音也会正常保留。"
+        }
+      },
+      {
+        q: {
+          en: "Can I change the order of clips before merging?",
+          zh: "合并前可以调整视频片段的先后顺序吗？"
+        },
+        a: {
+          en: "Yes. After adding your videos, use the up and down arrow buttons next to each clip in the list to arrange the exact playback sequence before clicking Start Processing.",
+          zh: "可以。导入多段视频后，点击每条片段右侧的上下箭头即可自由调整播放顺序，排好后再点击开始处理。"
+        }
       }
     ]
   },
@@ -848,6 +1078,36 @@ export const TOOL_PAGES = [
         a: {
           en: "Yes — add an MP4, MOV, MKV or WebM file and choose any of the seven audio formats; the video stream is simply dropped. There is no fixed size limit, but the source file and the decoded audio must both fit in your browser's memory, so very long recordings are best done on a desktop browser.",
           zh: "可以 — 直接加入 MP4、MOV、MKV 或 WebM 文件，再选择七种音频格式中的任意一种，视频流会被直接丢弃。工具没有写死的大小限制，但源文件和解码后的音频需要同时放进浏览器内存，因此超长录音建议在桌面浏览器上处理。"
+        }
+      },
+      {
+        q: {
+          en: "Why can't my browser preview APE, WMA, AMR, CAF, AC3, or DTS files before converting?",
+          zh: "为什么导入 APE、WMA、AMR、CAF、AC3 或 DTS 后浏览器无法直接试听？"
+        },
+        a: {
+          en: "Mainstream browsers do not include native HTML5 decoders for those formats — which is usually why you are converting them. Ignore the preview warning and click Start Processing; our FFmpeg WebAssembly engine decodes them locally.",
+          zh: "主流浏览器默认不含这些冷门或专有编码的 HTML5 解码器（这通常也是您需要转换它们的原因）。预览区提示无法试听属正常现象，直接点击「立即开始处理」即可由内置 FFmpeg WebAssembly 本地解码。"
+        }
+      },
+      {
+        q: {
+          en: "Can I convert 5.1 surround AC3 or DTS tracks to stereo MP3?",
+          zh: "可以把 5.1 声道的 AC3 或 DTS 音轨转成普通立体声 MP3 吗？"
+        },
+        a: {
+          en: "Yes. When exporting to MP3, FFmpeg automatically downmixes multi-channel AC3, E-AC3, and DTS streams to standard stereo so they play normally on phones, headphones, and car stereos.",
+          zh: "可以。导出 MP3 时 FFmpeg 会自动将多声道 AC3、E-AC3 或 DTS 下混为双声道立体声，手机、耳机和普通车机都能正常发声。"
+        }
+      },
+      {
+        q: {
+          en: "Are my private voice memos or call recordings uploaded to a server?",
+          zh: "我的私人语音备忘录或通话录音会上传到服务器吗？"
+        },
+        a: {
+          en: "No. All decoding and encoding happen inside your browser's local WebAssembly sandbox. Closing or refreshing the tab immediately clears the temporary memory.",
+          zh: "不会。所有解码和编码都在您的浏览器本地 WebAssembly 沙盒中完成，关闭或刷新标签页后临时内存会自动释放。"
         }
       }
     ]
