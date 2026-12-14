@@ -4149,40 +4149,59 @@ body.light-theme .audio-bitrate-chip.active strong {
   pointer-events: none;
 }
 
-/* Right-hand Acoustic Compatibility Guide Card */
+/* Full-Width Balanced Layout for Audio Control Deck */
+.audio-studio-mode .control-deck {
+  grid-template-columns: 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.audio-studio-mode .control-left-col,
+.audio-studio-mode .control-right-col {
+  height: auto !important;
+  gap: 16px;
+}
+
+.audio-studio-mode .control-left-col .studio-card {
+  height: auto !important;
+  flex: none !important;
+}
+
+/* Right-hand Acoustic Compatibility Guide Card (Horizontal 4-Col Strip in Audio Mode) */
 .audio-guide-card {
-  padding: 14px 16px;
+  padding: 14px 18px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  flex: 1;
-  height: 100%;
-  background: linear-gradient(160deg, rgba(16, 185, 129, 0.08) 0%, var(--bg-surface) 55%);
+  height: auto;
+  background: linear-gradient(160deg, rgba(16, 185, 129, 0.07) 0%, var(--bg-surface) 60%);
   border-color: rgba(16, 185, 129, 0.25);
 }
 
 .audio-guide-list {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
 }
 
 .audio-guide-row {
-  padding: 7px 10px;
+  padding: 10px 12px;
   border-radius: var(--radius-md);
   background: var(--bg-surface-elevated);
   border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .audio-guide-badges {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
-  margin-bottom: 3px;
+  margin-bottom: 0;
 }
 
 .audio-guide-badges span {
-  padding: 1px 6px;
+  padding: 2px 6px;
   border-radius: 5px;
   font-size: 10px;
   font-weight: 800;
@@ -4198,35 +4217,40 @@ body.light-theme .audio-guide-badges span {
 
 .audio-guide-row p {
   margin: 0;
-  font-size: 11.5px;
-  line-height: 1.4;
+  font-size: 12px;
+  line-height: 1.45;
   color: var(--text-secondary);
 }
 
 .audio-guide-footer {
-  margin-top: 10px;
+  margin-top: 12px;
   padding-top: 10px;
   border-top: 1px dashed var(--border-color);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
 }
 
 .audio-guide-footer-label {
-  display: block;
-  font-size: 11px;
+  display: inline-block;
+  font-size: 11.5px;
   font-weight: 700;
   color: var(--text-muted);
-  margin-bottom: 6px;
+  margin-bottom: 0;
+  white-space: nowrap;
 }
 
 .audio-guide-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 6px;
 }
 
 .audio-guide-pills a {
-  padding: 4px 9px;
+  padding: 4px 10px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 700;
   text-decoration: none;
   color: var(--text-secondary);
@@ -4251,6 +4275,9 @@ body.light-theme .audio-guide-pills a.active {
   .audio-format-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+  .audio-guide-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 640px) {
@@ -4268,5 +4295,8 @@ body.light-theme .audio-guide-pills a.active {
   }
   .audio-bitrate-chips {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .audio-guide-list {
+    grid-template-columns: 1fr;
   }
 }
