@@ -2571,7 +2571,7 @@ export default function App() {
         {/* Upper row: Stage Deck (Player Preview & Timeline - Section 2 Moved above Section 1) */}
         <div className="stage-deck">
           {/* Merged Media Stage / Workspace (Upload Zone when empty, Player Preview when loaded) */}
-          <div className="studio-card preview-card merged-media-stage" id="workspace-stage" style={{ minHeight: !file ? "380px" : "auto", display: "flex", flexDirection: "column" }}>
+          <div className="studio-card preview-card merged-media-stage" id="workspace-stage" style={{ minHeight: !file ? (effectiveSelectedTool === "Audio" ? "auto" : "380px") : "auto", display: "flex", flexDirection: "column" }}>
             {effectiveSelectedTool === "Merge" ? (
               <div style={{ display: "flex", flexDirection: "column", flex: 1, padding: "8px" }}>
                 <div className="card-title" style={{ marginBottom: "16px", paddingBottom: "12px", borderBottom: "1px dashed var(--border-color)" }}>
@@ -2691,8 +2691,8 @@ export default function App() {
                   <span>{t("localOnly")}</span>
                 </div>
                 <div 
-                  className="upload-zone"
-                  style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", minHeight: "280px" }}
+                  className={`upload-zone ${effectiveSelectedTool === "Audio" ? "audio-compact-upload" : ""}`}
+                  style={effectiveSelectedTool === "Audio" ? undefined : { flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", minHeight: "280px" }}
                   onDragOver={(e) => e.preventDefault()}
                   onDrop={(e) => {
                     e.preventDefault();
@@ -2708,26 +2708,35 @@ export default function App() {
                     onChange={(e) => selectFile(e.target.files[0])} 
                   />
                   {effectiveSelectedTool === "Audio" ? (
-                    <div className="audio-eq-icon" aria-hidden="true">
-                      <span /><span /><span /><span /><span />
-                    </div>
+                    <>
+                      <div className="audio-eq-icon" aria-hidden="true">
+                        <span /><span /><span /><span /><span />
+                      </div>
+                      <div className="audio-compact-upload-copy">
+                        <h3>{t("dragText")}</h3>
+                        <p>{t("audioFormatsText")}</p>
+                        <div className="upload-format-pills">
+                          {(activePageConfig.uploadPills
+                            ? activePageConfig.uploadPills
+                            : ["FLAC", "M4A", "APE", "WMA", "OPUS", "OGG", "AMR", "WAV", "MP3"]
+                          ).map((pill) => (
+                            <span key={pill} className="upload-format-pill">{pill}</span>
+                          ))}
+                        </div>
+                      </div>
+                    </>
                   ) : (
-                    <div className="upload-icon-container" style={{ transform: "scale(1.1)", marginBottom: "16px" }}>+</div>
+                    <>
+                      <div className="upload-icon-container" style={{ transform: "scale(1.1)", marginBottom: "16px" }}>+</div>
+                      <h3 style={{ fontSize: "18px", marginBottom: "8px" }}>{t("dragText")}</h3>
+                      <p style={{ fontSize: "14px", marginBottom: "20px" }}>{t("formatsText")}</p>
+                      <div className="upload-format-pills">
+                        {["MP4", "MOV", "MKV", "MP3", "WAV", "FLAC"].map((pill) => (
+                          <span key={pill} className="upload-format-pill">{pill}</span>
+                        ))}
+                      </div>
+                    </>
                   )}
-                  <h3 style={{ fontSize: "18px", marginBottom: "8px" }}>{t("dragText")}</h3>
-                  <p style={{ fontSize: "14px", marginBottom: "20px" }}>
-                    {effectiveSelectedTool === "Audio" ? t("audioFormatsText") : t("formatsText")}
-                  </p>
-                  <div className="upload-format-pills">
-                    {(activePageConfig.uploadPills
-                      ? activePageConfig.uploadPills
-                      : effectiveSelectedTool === "Audio"
-                        ? ["FLAC", "M4A", "APE", "WMA", "OPUS", "OGG", "AMR", "WAV", "MP3"]
-                        : ["MP4", "MOV", "MKV", "MP3", "WAV", "FLAC"]
-                    ).map((pill) => (
-                      <span key={pill} className="upload-format-pill">{pill}</span>
-                    ))}
-                  </div>
                 </div>
               </div>
             ) : (
@@ -3477,34 +3486,27 @@ export default function App() {
                     </div>
                   )}
 
-                  <div className="audio-select-row">
-                    <div className="setting-group">
-                      <label>{t("audioTargetLabel")}</label>
-                      <select
-                        className="studio-select"
-                        value={audioTargetFormat}
-                        onChange={(e) => setAudioTargetFormat(e.target.value)}
-                      >
-                        {AUDIO_TARGET_FORMATS.map((format) => (
-                          <option key={format} value={format}>{t(`audioTarget_${format}`)}</option>
-                        ))}
-                      </select>
-                    </div>
-
+                  <div className="audio-select-sr" aria-hidden="true">
+                    <select
+                      tabIndex={-1}
+                      value={audioTargetFormat}
+                      onChange={(e) => setAudioTargetFormat(e.target.value)}
+                    >
+                      {AUDIO_TARGET_FORMATS.map((format) => (
+                        <option key={format} value={format}>{t(`audioTarget_${format}`)}</option>
+                      ))}
+                    </select>
                     {["mp3", "m4a", "opus"].includes(audioTargetFormat) && (
-                      <div className="setting-group">
-                        <label>{t("audioKbps")}</label>
-                        <select
-                          className="studio-select"
-                          value={audioConvertKbps}
-                          onChange={(e) => setAudioConvertKbps(e.target.value)}
-                        >
-                          <option value="128k">{t("audioKbps128")}</option>
-                          <option value="192k">{t("audioKbps192")}</option>
-                          <option value="256k">{t("audioKbps256")}</option>
-                          <option value="320k">{t("audioKbps320")}</option>
-                        </select>
-                      </div>
+                      <select
+                        tabIndex={-1}
+                        value={audioConvertKbps}
+                        onChange={(e) => setAudioConvertKbps(e.target.value)}
+                      >
+                        <option value="128k">{t("audioKbps128")}</option>
+                        <option value="192k">{t("audioKbps192")}</option>
+                        <option value="256k">{t("audioKbps256")}</option>
+                        <option value="320k">{t("audioKbps320")}</option>
+                      </select>
                     )}
                   </div>
 
