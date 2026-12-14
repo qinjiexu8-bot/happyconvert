@@ -4159,8 +4159,35 @@ body.light-theme .audio-bitrate-chip.active strong {
   order: 30;
 }
 
+/* Compact Hero Header so the Media Input workbench sits immediately above the fold */
+.studio-hero {
+  margin: 14px auto 12px auto !important;
+  padding: 0 20px !important;
+}
+
+.studio-hero .hero-badge {
+  padding: 4px 12px;
+  font-size: 11.5px;
+  margin-bottom: 8px;
+}
+
+.studio-hero .hero-title {
+  font-size: clamp(24px, 2.8vw, 32px);
+  margin: 0 0 6px 0;
+  line-height: 1.2;
+}
+
+.studio-hero .hero-subtitle {
+  font-size: 13.5px;
+  line-height: 1.45;
+  max-width: 840px;
+}
+
 .studio-workspace.vertical-stack > .tool-pro-tip-card {
-  order: 1;
+  order: 6;
+  padding: 10px 16px;
+  gap: 10px;
+  font-size: 13px;
 }
 
 .studio-workspace.vertical-stack > .stage-deck:not(.action-stage-deck) {
