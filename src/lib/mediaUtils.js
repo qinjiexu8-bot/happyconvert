@@ -33,6 +33,60 @@ export function extensionFor(file) {
   return match ? match[1].toLowerCase() : "mp4";
 }
 
+export const AUDIO_INPUT_EXTENSIONS = [
+  "mp3",
+  "m4a",
+  "m4b",
+  "m4r",
+  "aac",
+  "wav",
+  "flac",
+  "ogg",
+  "oga",
+  "opus",
+  "aiff",
+  "aif",
+  "ape",
+  "wma",
+  "amr",
+  "3ga",
+  "caf",
+  "wv",
+  "tta",
+  "ac3",
+  "eac3",
+  "dts",
+  "mka",
+  "mp2"
+];
+
+export const MEDIA_FILE_ACCEPT = [
+  "video/*",
+  "audio/*",
+  ...AUDIO_INPUT_EXTENSIONS.map((ext) => `.${ext}`),
+  ".mp4",
+  ".mov",
+  ".mkv",
+  ".webm",
+  ".avi",
+  ".flv",
+  ".3gp"
+].join(",");
+
+/**
+ * Detect whether a selected file is audio-only.
+ * Many non-mainstream audio formats (.ape, .wma, .amr, .wv, .tta, .ac3, .dts,
+ * .caf, .mka, .opus) arrive from the OS with an empty MIME type or
+ * application/octet-stream, so MIME alone is not reliable.
+ */
+export function isAudioFile(file) {
+  if (!file) return false;
+  if (file.type && file.type.startsWith("audio/")) return true;
+  const match = file.name?.match(/\.([a-z0-9]+)$/i);
+  if (!match) return false;
+  return AUDIO_INPUT_EXTENSIONS.includes(match[1].toLowerCase());
+}
+
 /* Helper: format bytes to human readable sizes */
 export function formatBytes(bytes) {
   if (bytes === 0) return "0 B";

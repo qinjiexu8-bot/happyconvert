@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { DEFAULT_PAGE, DOC_PAGES, TOOL_PAGES, localizedPage } from "../src/config/toolPages.js";
+import { AUDIO_CONVERSION_PAGES, DEFAULT_PAGE, DOC_PAGES, TOOL_PAGES, localizedPage } from "../src/config/toolPages.js";
 import { BLOG_PAGES, relatedArticles } from "../src/config/blogPages.js";
 import { conservativeCopy } from "../src/lib/conservativeCopy.js";
 
@@ -20,7 +20,7 @@ if (!fs.existsSync(templatePath)) {
 }
 
 const template = fs.readFileSync(templatePath, "utf8");
-const pageConfigs = [DEFAULT_PAGE, ...TOOL_PAGES, ...DOC_PAGES, ...BLOG_PAGES];
+const pageConfigs = [DEFAULT_PAGE, ...TOOL_PAGES, ...AUDIO_CONVERSION_PAGES, ...DOC_PAGES, ...BLOG_PAGES];
 
 const escapeHtml = (value = "") =>
   String(value)
@@ -58,6 +58,7 @@ const pageType = (config) => {
   if (config.isBlogIndex) return "blog";
   if (DOC_PAGES.some((page) => page.path === config.path)) return "doc";
   if (TOOL_PAGES.some((page) => page.path === config.path)) return "tool";
+  if (AUDIO_CONVERSION_PAGES.some((page) => page.path === config.path)) return "tool";
   return "home";
 };
 
@@ -229,6 +230,16 @@ const renderStaticContent = (config, page, lang) => {
         .join("")
     : "";
 
+  const audioPresetLinks = config.toolId === "Audio"
+    ? AUDIO_CONVERSION_PAGES
+        .filter((presetPage) => presetPage.path !== config.path)
+        .map((presetPage) => {
+          const label = presetPage.shortLabel[lang === "zh" ? "zh" : "en"];
+          return `<li><a href="${localizedPath(presetPage.path, lang)}">${escapeHtml(label)}</a></li>`;
+        })
+        .join("")
+    : "";
+
   return `
     <main class="seo-static" aria-label="${escapeHtml(page.title)}">
       <section>
@@ -240,6 +251,7 @@ const renderStaticContent = (config, page, lang) => {
       ${heading ? `<section><h2>${escapeHtml(heading)}</h2><p>${escapeHtml(conservativeCopy(page.description, lang))}</p></section>` : ""}
       ${articleSections}
       ${blogArticleLinks ? `<section aria-label="${escapeHtml(lang === "zh" ? "全部文章" : "All articles")}">${blogArticleLinks}</section>` : ""}
+      ${audioPresetLinks ? `<nav aria-label="${escapeHtml(lang === "zh" ? "常见音频格式转换" : "Dedicated audio converters")}"><h2>${escapeHtml(lang === "zh" ? "常见音频格式转换直达" : "Dedicated Audio Format Converters")}</h2><ul>${audioPresetLinks}</ul></nav>` : ""}
       ${relatedArticleLinks ? `<nav aria-label="${escapeHtml(lang === "zh" ? "相关阅读" : "Related reading")}"><h2>${escapeHtml(lang === "zh" ? "相关阅读" : "Related reading")}</h2><ul>${relatedArticleLinks}</ul></nav>` : ""}
       ${faqs.length ? `
         <section>

@@ -1,7 +1,7 @@
 import React, { useMemo, useRef, useState, useEffect } from "react";
 import { FFmpeg } from "@ffmpeg/ffmpeg";
 import { fetchFile } from "@ffmpeg/util";
-import { formatBytes, formatTime, parseTime, extensionFor, isExpectedOutputFormat, detectBinaryFormat } from "./lib/mediaUtils.js";
+import { formatBytes, formatTime, parseTime, extensionFor, isExpectedOutputFormat, detectBinaryFormat, MEDIA_FILE_ACCEPT, isAudioFile } from "./lib/mediaUtils.js";
 import {
   AUDIO_TARGET_FORMATS,
   MERGE_LIST_FILE,
@@ -16,7 +16,7 @@ import {
   mergeStreamSignature
 } from "./lib/ffmpegCommands.js";
 import { TOOLS, TRANSLATIONS } from "./i18n/translations.js";
-import { DEFAULT_PAGE, TOOL_PAGES, getToolPageByPath, getToolPageByTool, groupedToolPages, localizedPage, normalizePath } from "./config/toolPages.js";
+import { AUDIO_CONVERSION_PAGES, DEFAULT_PAGE, TOOL_PAGES, getToolPageByPath, getToolPageByTool, groupedToolPages, localizedPage, normalizePath } from "./config/toolPages.js";
 import { BLOG_PAGES, relatedArticles } from "./config/blogPages.js";
 
 const FFMPEG_CORE_BASE_URL = "/ffmpeg";
@@ -301,8 +301,9 @@ export default function App() {
   const [mergeProbeFps, setMergeProbeFps] = useState(null);
 
   // 8. Tool Options: Audio format converter
-  const [audioTargetFormat, setAudioTargetFormat] = useState("mp3"); // see AUDIO_TARGET_FORMATS
+  const [audioTargetFormat, setAudioTargetFormat] = useState(() => activePageConfig.defaultAudioTarget || "mp3"); // see AUDIO_TARGET_FORMATS
   const [audioConvertKbps, setAudioConvertKbps] = useState("192k");
+  const [audioPreviewError, setAudioPreviewError] = useState(false);
   
   // Interactive Crop Box Dragging/Resizing States
   const [isDraggingCrop, setIsDraggingCrop] = useState(false);
@@ -340,7 +341,10 @@ export default function App() {
     if (activePageConfig.toolId) {
       setSelectedTool(activePageConfig.toolId);
     }
-  }, [activePageConfig.toolId]);
+    if (activePageConfig.defaultAudioTarget) {
+      setAudioTargetFormat(activePageConfig.defaultAudioTarget);
+    }
+  }, [activePageConfig.toolId, activePageConfig.defaultAudioTarget]);
 
   useEffect(() => {
     document.title = activePage.title;
@@ -611,6 +615,7 @@ export default function App() {
     const url = URL.createObjectURL(nextFile);
     setFile(nextFile);
     setPreviewUrl(url);
+    setAudioPreviewError(false);
     setProgress(0);
     
     addLog(`${t("logLoadedFile")}: ${nextFile.name} (${formatBytes(nextFile.size)})`, "success");
@@ -2612,20 +2617,24 @@ export default function App() {
                   <input 
                     id="fileUploader" 
                     type="file" 
-                    accept="video/*,audio/*" 
+                    accept={MEDIA_FILE_ACCEPT} 
                     hidden 
                     onChange={(e) => selectFile(e.target.files[0])} 
                   />
                   <div className="upload-icon-container" style={{ transform: "scale(1.1)", marginBottom: "16px" }}>+</div>
                   <h3 style={{ fontSize: "18px", marginBottom: "8px" }}>{t("dragText")}</h3>
-                  <p style={{ fontSize: "14px", marginBottom: "20px" }}>{t("formatsText")}</p>
+                  <p style={{ fontSize: "14px", marginBottom: "20px" }}>
+                    {effectiveSelectedTool === "Audio" ? t("audioFormatsText") : t("formatsText")}
+                  </p>
                   <div className="upload-format-pills">
-                    <span className="upload-format-pill">MP4</span>
-                    <span className="upload-format-pill">MOV</span>
-                    <span className="upload-format-pill">MKV</span>
-                    <span className="upload-format-pill">MP3</span>
-                    <span className="upload-format-pill">WAV</span>
-                    <span className="upload-format-pill">FLAC</span>
+                    {(activePageConfig.uploadPills
+                      ? activePageConfig.uploadPills
+                      : effectiveSelectedTool === "Audio"
+                        ? ["FLAC", "M4A", "APE", "WMA", "OPUS", "OGG", "AMR", "WAV", "MP3"]
+                        : ["MP4", "MOV", "MKV", "MP3", "WAV", "FLAC"]
+                    ).map((pill) => (
+                      <span key={pill} className="upload-format-pill">{pill}</span>
+                    ))}
                   </div>
                 </div>
               </div>
@@ -2634,7 +2643,7 @@ export default function App() {
                 {/* Top Header with File Metadata and Cross Button (✕) to Re-upload */}
                 <div className="merged-stage-header" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "14px 20px", borderBottom: "1px solid var(--border-color)", backgroundColor: "var(--bg-surface-elevated)", borderTopLeftRadius: "var(--radius-lg)", borderTopRightRadius: "var(--radius-lg)" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: "12px", minWidth: 0 }}>
-                    <span style={{ fontSize: "22px" }}>{file.type.startsWith("audio/") ? "🎵" : "🎥"}</span>
+                    <span style={{ fontSize: "22px" }}>{isAudioFile(file) ? "🎵" : "🎥"}</span>
                     <div style={{ display: "flex", alignItems: "baseline", gap: "8px", flexWrap: "wrap", minWidth: 0 }}>
                       <span className="file-name" title={file.name} style={{ fontWeight: "700", color: "var(--text-primary)", fontSize: "16px", maxWidth: "400px", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{file.name}</span>
                       <span style={{ color: "var(--text-muted)", fontSize: "13px", fontWeight: "500" }}>
@@ -2665,7 +2674,7 @@ export default function App() {
 
                 {/* Player Preview Container */}
                 <div className="preview-container" style={{ padding: "16px", background: "#000", display: "flex", justifyContent: "center", alignItems: "center", minHeight: "360px", borderBottomLeftRadius: "var(--radius-lg)", borderBottomRightRadius: "var(--radius-lg)" }}>
-                  {file.type.startsWith("audio/") ? (
+                  {isAudioFile(file) ? (
                     <div className="audio-preview-screen">
                       <div className={`audio-disc-icon ${videoRef.current?.paused ? "paused" : ""}`}>💿</div>
                       <audio 
@@ -2675,7 +2684,14 @@ export default function App() {
                         controls
                         onLoadedMetadata={onMetadataLoaded}
                         onTimeUpdate={handleTimeUpdate}
+                        onError={() => setAudioPreviewError(true)}
                       />
+                      {audioPreviewError && (
+                        <div style={{ marginTop: "12px", maxWidth: "460px", padding: "10px 14px", borderRadius: "var(--radius-md)", backgroundColor: "rgba(139, 92, 246, 0.14)", border: "1px solid rgba(139, 92, 246, 0.35)", color: "#e5e7eb", fontSize: "13px", lineHeight: 1.5, textAlign: "center" }}>
+                          <strong style={{ display: "block", marginBottom: "4px", color: "#fff" }}>{t("audioPreviewUnsupportedTitle")}</strong>
+                          <span>{t("audioPreviewUnsupportedHint")}</span>
+                        </div>
+                      )}
                     </div>
                   ) : (
                     <div 
@@ -3564,7 +3580,7 @@ export default function App() {
                   {latestOutput.format === "gif" && (
                     <img key={latestOutput.id} src={latestOutput.url} alt={lang === "zh" ? `已处理的 ${latestOutput.format.toUpperCase()} 输出预览` : `Processed ${latestOutput.format.toUpperCase()} output preview`} />
                   )}
-                  {(latestOutput.format === "mp3" || latestOutput.format === "wav") && (
+                  {["mp3", "m4a", "wav", "flac", "ogg", "aiff"].includes(latestOutput.format) && (
                     <audio key={latestOutput.id} src={latestOutput.url} controls />
                   )}
                   {["mp4", "webm", "mov", "mkv"].includes(latestOutput.format) && (
@@ -3690,6 +3706,35 @@ export default function App() {
               })}
             </p>
           </div>
+
+          {effectiveSelectedTool === "Audio" && (
+            <nav className="tool-page-internal-links" aria-label={t("audioPresetLinksTitle")}>
+              <span>🎧 {t("audioPresetLinksTitle")}:</span>
+              {activePageConfig.path !== "/convert-audio/" && (
+                <a
+                  href={buildLocalizedPath("/convert-audio/", lang)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateToPath("/convert-audio/");
+                  }}
+                >
+                  {lang === "zh" ? "通用音频转换器" : "All-in-One Audio Converter"}
+                </a>
+              )}
+              {AUDIO_CONVERSION_PAGES.filter((page) => page.path !== activePageConfig.path).map((page) => (
+                <a
+                  key={page.path}
+                  href={buildLocalizedPath(page.path, lang)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateToPath(page.path);
+                  }}
+                >
+                  {page.shortLabel[lang === "zh" ? "zh" : "en"]}
+                </a>
+              ))}
+            </nav>
+          )}
 
           <nav className="tool-page-internal-links" aria-label={lang === "zh" ? "相关工具" : "Related tools"}>
             <span>{lang === "zh" ? "🧰 探索更多免费工具：" : "🧰 Explore More Free Tools:"}</span>

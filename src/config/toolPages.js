@@ -1,5 +1,8 @@
 import { BLOG_PAGES } from "./blogPages.js";
+import { AUDIO_CONVERSION_PAGES } from "./audioConversionPages.js";
 import { conservativeCopy } from "../lib/conservativeCopy.js";
+
+export { AUDIO_CONVERSION_PAGES };
 
 export const DEFAULT_PAGE = {
   path: "/",
@@ -753,8 +756,8 @@ export const TOOL_PAGES = [
           zh: "支持哪些音频格式之间的互转？"
         },
         a: {
-          en: "You can export MP3, M4A (AAC), WAV, FLAC, OGG (Opus), OGG (Vorbis) and AIFF. On the input side the tool reads those formats plus the audio tracks inside common video containers such as MP4, MOV, MKV and WebM, so you can also use it to pull audio out of a video.",
-          zh: "可以导出 MP3、M4A (AAC)、WAV、FLAC、OGG (Opus)、OGG (Vorbis) 和 AIFF。输入侧除了支持这些音频格式，还能读取 MP4、MOV、MKV、WebM 等常见视频封装里的音轨，所以也可以用它从视频中直接导出音频。"
+          en: "You can export MP3, M4A (AAC), WAV, FLAC, OGG (Opus), OGG (Vorbis) and AIFF. On the input side the tool reads MP3, M4A (AAC/ALAC), M4B, WAV, FLAC, OGG, OPUS, AIFF, APE (Monkey's Audio), WMA, AMR/3GA, CAF, WavPack (WV), TTA, AC3/EAC3, DTS, MKA, plus audio tracks inside MP4, MOV, MKV and WebM videos. DRM-encrypted streaming files (such as .ncm, .mflac, .mgg, .kgm, or .m4p) are not supported.",
+          zh: "可以导出 MP3、M4A (AAC)、WAV、FLAC、OGG (Opus)、OGG (Vorbis) 和 AIFF。输入侧支持 MP3、M4A (AAC/ALAC)、M4B、WAV、FLAC、OGG、OPUS、AIFF、APE (Monkey's Audio)、WMA、AMR/3GA、CAF、WavPack (WV)、TTA、AC3/EAC3、DTS、MKA，以及 MP4、MOV、MKV、WebM 视频里的音轨。注意：不支持受 DRM 加密保护的音乐平台专属格式（如 .ncm、.mflac、.mgg、.kgm 等）。"
         }
       },
       {
@@ -909,9 +912,10 @@ export function normalizePath(pathname) {
 
 export function getToolPageByPath(pathname) {
   const normalized = normalizePath(pathname);
-  return TOOL_PAGES.find((page) => page.path === normalized) || 
-         DOC_PAGES.find((page) => page.path === normalized) || 
-         BLOG_PAGES.find((page) => page.path === normalized) || 
+  return TOOL_PAGES.find((page) => page.path === normalized) ||
+         AUDIO_CONVERSION_PAGES.find((page) => page.path === normalized) ||
+         DOC_PAGES.find((page) => page.path === normalized) ||
+         BLOG_PAGES.find((page) => page.path === normalized) ||
          DEFAULT_PAGE;
 }
 
