@@ -2577,7 +2577,7 @@ export default function App() {
         {/* Upper row: Stage Deck (Player Preview & Timeline - Section 2 Moved above Section 1) */}
         <div className="stage-deck">
           {/* Merged Media Stage / Workspace (Upload Zone when empty, Player Preview when loaded) */}
-          <div className="studio-card preview-card merged-media-stage" id="workspace-stage" style={{ minHeight: !file ? (effectiveSelectedTool === "Audio" ? "auto" : "380px") : "auto", display: "flex", flexDirection: "column" }}>
+          <div className="studio-card preview-card merged-media-stage" id="workspace-stage" style={{ minHeight: "auto", display: "flex", flexDirection: "column" }}>
             {effectiveSelectedTool === "Merge" ? (
               <div style={{ display: "flex", flexDirection: "column", flex: 1, padding: "8px" }}>
                 <div className="card-title" style={{ marginBottom: "16px", paddingBottom: "12px", borderBottom: "1px dashed var(--border-color)" }}>
@@ -2598,7 +2598,7 @@ export default function App() {
                 {mergeFiles.length === 0 ? (
                   <div
                     className="upload-zone"
-                    style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", minHeight: "280px" }}
+                    style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", minHeight: "170px", padding: "22px 24px" }}
                     onDragOver={(e) => e.preventDefault()}
                     onDrop={(e) => {
                       e.preventDefault();
@@ -2698,7 +2698,7 @@ export default function App() {
                 </div>
                 <div 
                   className={`upload-zone ${effectiveSelectedTool === "Audio" ? "audio-compact-upload" : ""}`}
-                  style={effectiveSelectedTool === "Audio" ? undefined : { flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", minHeight: "280px" }}
+                  style={effectiveSelectedTool === "Audio" ? undefined : { flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", minHeight: "170px", padding: "22px 24px" }}
                   onDragOver={(e) => e.preventDefault()}
                   onDrop={(e) => {
                     e.preventDefault();
@@ -3526,8 +3526,8 @@ export default function App() {
 
           </div>
         </div>
-        <div className="control-right-col" style={{ display: "flex", flexDirection: "column", height: "100%" }}>
-          {effectiveSelectedTool === "Audio" ? (
+        {effectiveSelectedTool === "Audio" && (
+          <div className="control-right-col" style={{ display: "flex", flexDirection: "column", height: "100%" }}>
             <div className="studio-card audio-guide-card">
               <div className="card-title" style={{ marginBottom: "14px" }}>
                 {lang === "zh" ? "🎛️ 常见播放痛点速查" : "🎛️ Playback Compatibility Guide"}
@@ -3598,63 +3598,8 @@ export default function App() {
                 </div>
               </div>
             </div>
-          ) : (() => {
-            const showcase = getToolShowcaseData(effectiveSelectedTool, lang);
-            return (
-              <div className="studio-card" style={{ padding: "16px", display: "flex", flexDirection: "column", flex: 1, height: "100%", overflow: "hidden" }}>
-                <div className="card-title" style={{ marginBottom: "14px" }}>
-                  {showcase.title}
-                  <span>{showcase.badgeRight}</span>
-                </div>
-                
-                <div 
-                  className="sponsor-showcase-box" 
-                  style={{ 
-                    flex: 1, 
-                    minHeight: "340px", 
-                    borderRadius: "var(--radius-lg)", 
-                    position: "relative", 
-                    overflow: "hidden",
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "flex-end",
-                    border: "1px solid var(--border-color)",
-                    backgroundColor: "#070c16",
-                    backgroundImage: `url('${showcase.img}')`,
-                    backgroundPosition: showcase.bgPosition || "center",
-                    backgroundSize: showcase.bgSize || "cover",
-                    backgroundRepeat: "no-repeat",
-                    transition: "background-image 0.4s ease-in-out, background-size 0.4s ease-in-out"
-                  }}
-                >
-                  {/* Dark gradient overlay at bottom for readable text */}
-                  <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(15, 23, 42, 0.96) 0%, rgba(15, 23, 42, 0.6) 55%, transparent 100%)", zIndex: 1 }} />
-                  
-                  {/* Content over the image */}
-                  <div style={{ position: "relative", zIndex: 2, padding: "20px" }}>
-                    <span style={{ display: "inline-block", padding: "4px 12px", borderRadius: "var(--radius-full)", background: "rgba(139, 92, 246, 0.3)", color: "#c4b5fd", border: "1px solid rgba(139, 92, 246, 0.5)", fontSize: "11px", fontWeight: "700", marginBottom: "10px", letterSpacing: "0.5px", backdropFilter: "blur(8px)" }}>
-                      {showcase.privacyTag}
-                    </span>
-                    <h4 style={{ color: "#fff", fontSize: "17px", fontWeight: "800", marginBottom: "8px", lineHeight: "1.4", textShadow: "0 2px 4px rgba(0,0,0,0.6)" }}>
-                      {showcase.heading}
-                    </h4>
-                    <p style={{ color: "rgba(255,255,255,0.8)", fontSize: "12px", lineHeight: "1.5", marginBottom: "16px" }}>
-                      {showcase.desc}
-                    </p>
-                    <div style={{ display: "flex", gap: "8px" }}>
-                      <div style={{ flex: 1, padding: "10px", borderRadius: "var(--radius-md)", background: "rgba(255,255,255,0.12)", backdropFilter: "blur(10px)", border: "1px solid rgba(255,255,255,0.2)", textAlign: "center", color: "#fff", fontSize: "12px", fontWeight: "700" }}>
-                        {lang === "zh" ? "💖 免费使用" : "💖 Free Forever"}
-                      </div>
-                      <div style={{ flex: 1, padding: "10px", borderRadius: "var(--radius-md)", background: "rgba(0, 242, 254, 0.18)", backdropFilter: "blur(10px)", border: "1px solid rgba(0, 242, 254, 0.35)", textAlign: "center", color: "#00f2fe", fontSize: "12px", fontWeight: "700" }}>
-                        {lang === "zh" ? "🛡️ 零商业水印" : "🛡️ No Watermarks"}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            );
-          })()}
-        </div>
+          </div>
+        )}
         </div>
 
       {/* Lower row: Stage Deck (Console & Gallery full-width - Section 3) */}

@@ -4149,26 +4149,25 @@ body.light-theme .audio-bitrate-chip.active strong {
   pointer-events: none;
 }
 
-/* Full-Width Unified Audio Workbench:
-   Fuse Media Input + Audio Convert settings + Action/Export bar into ONE seamless card,
-   and place the 4-column Playback Compatibility Guide cleanly underneath. */
-.audio-studio-mode .studio-workspace.vertical-stack {
+/* Full-Width Unified Studio Workbench (All Video & Audio Tools):
+   Fuse Media Input + Tool Settings + Action/Export bar into ONE seamless card. */
+.studio-workspace.vertical-stack {
   gap: 18px;
 }
 
-.audio-studio-mode .studio-workspace.vertical-stack > * {
+.studio-workspace.vertical-stack > * {
   order: 30;
 }
 
-.audio-studio-mode .tool-pro-tip-card {
+.studio-workspace.vertical-stack > .tool-pro-tip-card {
   order: 1;
 }
 
-.audio-studio-mode .stage-deck:not(.action-stage-deck) {
+.studio-workspace.vertical-stack > .stage-deck:not(.action-stage-deck) {
   order: 2;
 }
 
-.audio-studio-mode .stage-deck:not(.action-stage-deck) .preview-card {
+.studio-workspace.vertical-stack > .stage-deck:not(.action-stage-deck) .preview-card {
   background: var(--bg-surface) !important;
   border-bottom-left-radius: 0;
   border-bottom-right-radius: 0;
@@ -4177,15 +4176,15 @@ body.light-theme .audio-bitrate-chip.active strong {
   padding-bottom: 14px;
 }
 
-.audio-studio-mode .stage-deck:not(.action-stage-deck) .preview-card::before {
+.studio-workspace.vertical-stack > .stage-deck:not(.action-stage-deck) .preview-card::before {
   display: none;
 }
 
-.audio-studio-mode .control-deck {
+.studio-workspace.vertical-stack > .control-deck {
   display: contents;
 }
 
-.audio-studio-mode .control-left-col {
+.studio-workspace.vertical-stack .control-left-col {
   order: 3;
   width: 100%;
   height: auto !important;
@@ -4193,7 +4192,7 @@ body.light-theme .audio-bitrate-chip.active strong {
   margin-top: -18px;
 }
 
-.audio-studio-mode .control-left-col .studio-card {
+.studio-workspace.vertical-stack .control-left-col .studio-card {
   height: auto !important;
   flex: none !important;
   border-radius: 0;
@@ -4204,17 +4203,17 @@ body.light-theme .audio-bitrate-chip.active strong {
   padding-bottom: 14px;
 }
 
-.audio-studio-mode .control-left-col .studio-card > .card-title {
+.studio-workspace.vertical-stack .control-left-col .studio-card > .card-title {
   display: none;
 }
 
-.audio-studio-mode .stage-deck.action-stage-deck {
+.studio-workspace.vertical-stack > .stage-deck.action-stage-deck {
   order: 4;
   width: 100%;
   margin-top: -18px;
 }
 
-.audio-studio-mode .stage-deck.action-stage-deck .studio-card {
+.studio-workspace.vertical-stack > .stage-deck.action-stage-deck .studio-card {
   border-top-left-radius: 0;
   border-top-right-radius: 0;
   border-top: 1px dashed var(--border-color);
@@ -4222,7 +4221,7 @@ body.light-theme .audio-bitrate-chip.active strong {
   padding-top: 16px;
 }
 
-.audio-studio-mode .control-right-col {
+.studio-workspace.vertical-stack .control-right-col {
   order: 5;
   width: 100%;
   height: auto !important;
