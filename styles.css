@@ -4150,7 +4150,7 @@ body.light-theme .audio-bitrate-chip.active strong {
 }
 
 /* Full-Width Unified Audio Workbench:
-   Fuse Audio Convert settings + Action/Export bar into one seamless card,
+   Fuse Media Input + Audio Convert settings + Action/Export bar into ONE seamless card,
    and place the 4-column Playback Compatibility Guide cleanly underneath. */
 .audio-studio-mode .studio-workspace.vertical-stack {
   gap: 18px;
@@ -4168,6 +4168,19 @@ body.light-theme .audio-bitrate-chip.active strong {
   order: 2;
 }
 
+.audio-studio-mode .stage-deck:not(.action-stage-deck) .preview-card {
+  background: var(--bg-surface) !important;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  border-bottom: none;
+  box-shadow: none;
+  padding-bottom: 14px;
+}
+
+.audio-studio-mode .stage-deck:not(.action-stage-deck) .preview-card::before {
+  display: none;
+}
+
 .audio-studio-mode .control-deck {
   display: contents;
 }
@@ -4177,15 +4190,22 @@ body.light-theme .audio-bitrate-chip.active strong {
   width: 100%;
   height: auto !important;
   gap: 0;
+  margin-top: -18px;
 }
 
 .audio-studio-mode .control-left-col .studio-card {
   height: auto !important;
   flex: none !important;
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
+  border-radius: 0;
+  border-top: 1px dashed var(--border-color);
   border-bottom: none;
+  box-shadow: none;
+  padding-top: 14px;
   padding-bottom: 14px;
+}
+
+.audio-studio-mode .control-left-col .studio-card > .card-title {
+  display: none;
 }
 
 .audio-studio-mode .stage-deck.action-stage-deck {
@@ -4198,6 +4218,7 @@ body.light-theme .audio-bitrate-chip.active strong {
   border-top-left-radius: 0;
   border-top-right-radius: 0;
   border-top: 1px dashed var(--border-color);
+  box-shadow: var(--shadow-md);
   padding-top: 16px;
 }
 
