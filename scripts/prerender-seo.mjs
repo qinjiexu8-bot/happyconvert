@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { AUDIO_CONVERSION_PAGES, DEFAULT_PAGE, DOC_PAGES, TOOL_PAGES, localizedPage } from "../src/config/toolPages.js";
 import { BLOG_PAGES, relatedArticles } from "../src/config/blogPages.js";
+import { getToolHowToSteps, getFormatComparisonTable, getRelatedGuidesForPage } from "../src/config/pageEnhancements.js";
 import { conservativeCopy } from "../src/lib/conservativeCopy.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -240,6 +241,74 @@ const renderStaticContent = (config, page, lang) => {
         .join("")
     : "";
 
+  const isToolOrHome = !config.isArticle && !config.isBlogIndex && !DOC_PAGES.some((doc) => doc.path === config.path);
+  const effectiveTool = config.toolId || "Convert";
+
+  const howToHtml = isToolOrHome
+    ? (() => {
+        const howTo = getToolHowToSteps(effectiveTool, config, lang);
+        return `
+          <section>
+            <h2>${escapeHtml(howTo.title)}</h2>
+            <ol>
+              ${howTo.steps.map((s) => `<li><h3>${escapeHtml(s.heading)}</h3><p>${escapeHtml(s.body)}</p></li>`).join("")}
+            </ol>
+          </section>
+        `;
+      })()
+    : "";
+
+  const comparisonTableHtml = isToolOrHome
+    ? (() => {
+        const table = getFormatComparisonTable(effectiveTool, lang);
+        return `
+          <section>
+            <h2>${escapeHtml(table.title)}</h2>
+            <p>${escapeHtml(table.subtitle)}</p>
+            <table>
+              <thead><tr>${table.headers.map((h) => `<th>${escapeHtml(h)}</th>`).join("")}</tr></thead>
+              <tbody>
+                ${table.rows.map((row) => `<tr>${row.map((cell) => `<td>${escapeHtml(cell)}</td>`).join("")}</tr>`).join("")}
+              </tbody>
+            </table>
+          </section>
+        `;
+      })()
+    : "";
+
+  const relatedGuidesHtml = isToolOrHome
+    ? (() => {
+        const guides = getRelatedGuidesForPage(config, BLOG_PAGES, config.path === "/" ? 4 : 3);
+        if (!guides.length) return "";
+        return `
+          <nav aria-label="${escapeHtml(lang === "zh" ? "相关实战教程" : "Related Practical Guides")}">
+            <h2>${escapeHtml(lang === "zh" ? "相关实战教程" : "Related Practical Guides")}</h2>
+            <ul>
+              ${guides.map((article) => {
+                const localized = localizedPage(article, lang);
+                return `<li><a href="${localizedPath(article.path, lang)}">${escapeHtml(localized.title)}</a></li>`;
+              }).join("")}
+            </ul>
+          </nav>
+        `;
+      })()
+    : "";
+
+  const homeToolsHtml = config.path === "/"
+    ? `
+        <nav aria-label="${escapeHtml(lang === "zh" ? "全部音视频工具" : "All Media Tools")}">
+          <h2>${escapeHtml(lang === "zh" ? "全部免费本地音视频工具" : "All Free Browser Media Tools")}</h2>
+          <ul>
+            ${TOOL_PAGES.map((toolPage) => {
+              const item = localizedPage(toolPage, lang);
+              return `<li><a href="${localizedPath(toolPage.path, lang)}">${escapeHtml(item.title)}</a></li>`;
+            }).join("")}
+            ${AUDIO_CONVERSION_PAGES.map((presetPage) => `<li><a href="${localizedPath(presetPage.path, lang)}">${escapeHtml(presetPage.shortLabel[lang === "zh" ? "zh" : "en"])}</a></li>`).join("")}
+          </ul>
+        </nav>
+      `
+    : "";
+
   return `
     <main class="seo-static" aria-label="${escapeHtml(page.title)}">
       <section>
@@ -249,6 +318,10 @@ const renderStaticContent = (config, page, lang) => {
         ${intent ? `<p>${escapeHtml(intent)}</p>` : ""}
       </section>
       ${heading ? `<section><h2>${escapeHtml(heading)}</h2><p>${escapeHtml(conservativeCopy(page.description, lang))}</p></section>` : ""}
+      ${homeToolsHtml}
+      ${howToHtml}
+      ${comparisonTableHtml}
+      ${relatedGuidesHtml}
       ${articleSections}
       ${blogArticleLinks ? `<section aria-label="${escapeHtml(lang === "zh" ? "全部文章" : "All articles")}">${blogArticleLinks}</section>` : ""}
       ${audioPresetLinks ? `<nav aria-label="${escapeHtml(lang === "zh" ? "常见音频格式转换" : "Dedicated audio converters")}"><h2>${escapeHtml(lang === "zh" ? "常见音频格式转换直达" : "Dedicated Audio Format Converters")}</h2><ul>${audioPresetLinks}</ul></nav>` : ""}

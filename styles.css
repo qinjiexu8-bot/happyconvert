@@ -4388,3 +4388,374 @@ body.light-theme .audio-guide-pills a.active {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ==========================================
+   SEO & AdSense Content Enhancement Sections
+   (All Tools Grid, 3-Step How-To, Format Comparison Table, Related Guides)
+   ========================================== */
+.home-tools-directory,
+.how-to-steps-section,
+.format-comparison-section,
+.related-guides-section {
+  max-width: 1120px;
+  width: 100%;
+  margin: 28px auto 0 auto;
+  padding: 24px 26px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.section-heading-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.section-heading-row h2,
+.section-sub-title {
+  margin: 0 0 4px 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+}
+
+.section-heading-row p,
+.section-sub-desc {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.section-more-link {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-purple);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.audio-studio-mode .section-more-link {
+  color: #10b981;
+}
+
+.section-more-link:hover {
+  text-decoration: underline;
+}
+
+/* 1. Homepage All Tools Grid */
+.home-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.home-tool-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-color);
+  text-decoration: none;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.home-tool-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-purple);
+  box-shadow: var(--shadow-md);
+}
+
+.home-tool-card-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.home-tool-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.home-tool-card strong {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.home-tool-card p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.home-audio-shortcuts {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border-color);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.home-audio-shortcuts > span {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.home-audio-shortcut-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.home-audio-shortcut-pills a {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--text-secondary);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-color);
+  transition: all 0.15s ease;
+}
+
+.home-audio-shortcut-pills a:hover {
+  border-color: #10b981;
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.1);
+}
+
+/* 2. 3-Step How-To Guide */
+.how-to-steps-section .section-sub-title {
+  margin-bottom: 16px;
+}
+
+.how-to-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.how-to-step-card {
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.how-to-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--accent-purple);
+  background: rgba(139, 92, 246, 0.14);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+}
+
+.audio-studio-mode .how-to-step-num {
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.15);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+body.light-theme .audio-studio-mode .how-to-step-num {
+  color: #047857;
+}
+
+.how-to-step-card h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.how-to-step-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+/* 3. Format Comparison Table */
+.format-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+.format-comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 620px;
+}
+
+.format-comparison-table th {
+  text-align: left;
+  padding: 11px 14px;
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--bg-surface-elevated);
+  border-bottom: 1px solid var(--border-color);
+  white-space: nowrap;
+}
+
+.format-comparison-table td {
+  padding: 11px 14px;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-color);
+  line-height: 1.45;
+}
+
+.format-comparison-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.format-comparison-table tbody tr:hover td {
+  background: rgba(139, 92, 246, 0.04);
+}
+
+.audio-studio-mode .format-comparison-table tbody tr:hover td {
+  background: rgba(16, 185, 129, 0.05);
+}
+
+.format-comparison-table td strong {
+  color: var(--text-primary);
+  font-weight: 800;
+}
+
+/* 4. Related Practical Guides */
+.related-guides-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.related-guides-grid.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.related-guides-grid.cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.related-guide-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-color);
+  text-decoration: none;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.related-guide-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-purple);
+  box-shadow: var(--shadow-md);
+}
+
+.audio-studio-mode .related-guide-card:hover {
+  border-color: #10b981;
+}
+
+.related-guide-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.related-guide-cat {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 11px;
+  background: rgba(139, 92, 246, 0.14);
+  color: var(--accent-purple);
+}
+
+.audio-studio-mode .related-guide-cat {
+  background: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+}
+
+body.light-theme .audio-studio-mode .related-guide-cat {
+  color: #047857;
+}
+
+.related-guide-card h3 {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.related-guide-card p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (max-width: 960px) {
+  .home-tools-grid,
+  .related-guides-grid.cols-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .how-to-steps-grid,
+  .related-guides-grid.cols-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .home-tools-directory,
+  .how-to-steps-section,
+  .format-comparison-section,
+  .related-guides-section {
+    padding: 18px 16px;
+  }
+  .home-tools-grid,
+  .related-guides-grid.cols-4 {
+    grid-template-columns: 1fr;
+  }
+}

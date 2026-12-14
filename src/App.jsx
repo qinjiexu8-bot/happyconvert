@@ -18,6 +18,7 @@ import {
 import { TOOLS, TRANSLATIONS } from "./i18n/translations.js";
 import { AUDIO_CONVERSION_PAGES, DEFAULT_PAGE, TOOL_PAGES, getToolPageByPath, getToolPageByTool, groupedToolPages, localizedPage, normalizePath } from "./config/toolPages.js";
 import { BLOG_PAGES, relatedArticles } from "./config/blogPages.js";
+import { getToolHowToSteps, getFormatComparisonTable, getRelatedGuidesForPage } from "./config/pageEnhancements.js";
 
 const FFMPEG_CORE_BASE_URL = "/ffmpeg";
 const FFMPEG_LOAD_TIMEOUT_MS = 45000;
@@ -3846,6 +3847,65 @@ export default function App() {
         </div>
       </main>
 
+      {!isDedicatedToolPage && (
+        <section className="home-tools-directory" aria-label={lang === "zh" ? "全部音视频工具" : "All Media Tools"}>
+          <div className="section-heading-row">
+            <div>
+              <h2>{lang === "zh" ? "全部免费本地音视频工具" : "All Free Browser Media Tools"}</h2>
+              <p>{lang === "zh" ? "8 大核心工具与 12 个热门音频格式直达入口，全部在本地浏览器中运行。" : "8 core tools plus 12 dedicated audio format converters — all running locally in your browser."}</p>
+            </div>
+          </div>
+          <div className="home-tools-grid">
+            {TOOL_PAGES.map((page) => {
+              const item = localizedPage(page, lang);
+              return (
+                <a
+                  key={page.path}
+                  href={buildLocalizedPath(page.path, lang)}
+                  className="home-tool-card"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateToTool(page.toolId);
+                  }}
+                >
+                  <div className="home-tool-card-top">
+                    <span className="home-tool-icon">
+                      {page.toolId === "Convert" && "🔄"}
+                      {page.toolId === "Trim" && "✂️"}
+                      {page.toolId === "Compress" && "📉"}
+                      {page.toolId === "GIF" && "🖼️"}
+                      {page.toolId === "Extract Audio" && "🎵"}
+                      {page.toolId === "Crop" && "📐"}
+                      {page.toolId === "Merge" && "🔗"}
+                      {page.toolId === "Audio" && "🎧"}
+                    </span>
+                    <strong>{item.title.split(" - ")[0]}</strong>
+                  </div>
+                  <p>{item.intent}</p>
+                </a>
+              );
+            })}
+          </div>
+          <div className="home-audio-shortcuts">
+            <span>🎧 {lang === "zh" ? "热门音频格式直达：" : "Popular audio converters:"}</span>
+            <div className="home-audio-shortcut-pills">
+              {AUDIO_CONVERSION_PAGES.map((page) => (
+                <a
+                  key={page.path}
+                  href={buildLocalizedPath(page.path, lang)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateToPath(page.path);
+                  }}
+                >
+                  {page.shortLabel[lang === "zh" ? "zh" : "en"]}
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {isDedicatedToolPage && (
         <section className="tool-page-seo-panel">
           <div className="tool-page-seo-copy">
@@ -3924,6 +3984,119 @@ export default function App() {
           </nav>
         </section>
       )}
+
+      {/* 3-Step How-To Guide (Tailored per tool for UX & SEO) */}
+      {(() => {
+        const howTo = getToolHowToSteps(effectiveSelectedTool, activePageConfig, lang);
+        return (
+          <section className="how-to-steps-section" aria-label={howTo.title}>
+            <h2 className="section-sub-title">{howTo.title}</h2>
+            <div className="how-to-steps-grid">
+              {howTo.steps.map((step) => (
+                <div className="how-to-step-card" key={step.num}>
+                  <span className="how-to-step-num">{step.num}</span>
+                  <h3>{step.heading}</h3>
+                  <p>{step.body}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        );
+      })()}
+
+      {/* Format Comparison Table (Video vs Audio depending on active tool) */}
+      {(() => {
+        const table = getFormatComparisonTable(effectiveSelectedTool, lang);
+        return (
+          <section className="format-comparison-section" aria-label={table.title}>
+            <div className="section-heading-row">
+              <div>
+                <h2 className="section-sub-title">{table.title}</h2>
+                <p className="section-sub-desc">{table.subtitle}</p>
+              </div>
+            </div>
+            <div className="format-table-wrap">
+              <table className="format-comparison-table">
+                <thead>
+                  <tr>
+                    {table.headers.map((h) => (
+                      <th key={h} scope="col">{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {table.rows.map((row) => (
+                    <tr key={row[0]}>
+                      {row.map((cell, idx) => (
+                        <td key={idx}>
+                          {idx === 0 ? <strong>{cell}</strong> : cell}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        );
+      })()}
+
+      {/* Related Practical Guides (Surfaces our 30 bilingual technical blog posts) */}
+      {(() => {
+        const guides = getRelatedGuidesForPage(activePageConfig, BLOG_PAGES, isDedicatedToolPage ? 3 : 4);
+        if (!guides.length) return null;
+        return (
+          <section className="related-guides-section" aria-label={lang === "zh" ? "相关实战教程" : "Related Practical Guides"}>
+            <div className="section-heading-row">
+              <div>
+                <h2 className="section-sub-title">
+                  {isDedicatedToolPage
+                    ? (lang === "zh" ? "相关实战教程与避坑指南" : "Related Practical Guides")
+                    : (lang === "zh" ? "精选音视频实战教程" : "Featured Video & Audio Guides")}
+                </h2>
+                <p className="section-sub-desc">
+                  {lang === "zh"
+                    ? "实测参数、格式原理与常见问题排查，帮助您选对编码与码率。"
+                    : "Measured bitrate comparisons, codec explanations, and troubleshooting guides."}
+                </p>
+              </div>
+              <a
+                href={buildLocalizedPath("/blog/", lang)}
+                className="section-more-link"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateToPath("/blog/");
+                }}
+              >
+                {lang === "zh" ? "查看全部教程 →" : "Browse all guides →"}
+              </a>
+            </div>
+            <div className={`related-guides-grid ${guides.length === 4 ? "cols-4" : "cols-3"}`}>
+              {guides.map((article) => {
+                const localized = localizedPage(article, lang);
+                return (
+                  <a
+                    key={article.path}
+                    href={buildLocalizedPath(article.path, lang)}
+                    className="related-guide-card"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateToPath(article.path);
+                    }}
+                  >
+                    <div className="related-guide-meta">
+                      <span className="related-guide-cat">{localized.category}</span>
+                      <span>{localized.readTime}</span>
+                    </div>
+                    <h3>{localized.title}</h3>
+                    <p>{localized.description}</p>
+                  </a>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })()}
 
       {/* Standalone Marketing Features Section (SEO Optimization) */}
       <section className="marketing-features-grid">
